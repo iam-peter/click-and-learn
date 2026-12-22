@@ -137,7 +137,9 @@ Item {
 
     Timer {
         id: blink
-        running: pip.visible
+        // idle: false keeps Pip still, blinks included (e.g. a picture
+        // that must not change, as in Spot the Difference)
+        running: pip.visible && pip.idle
         repeat: true
         interval: 2600 + Math.random() * 2000
     }

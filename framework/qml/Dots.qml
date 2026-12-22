@@ -29,8 +29,13 @@ Item {
         model: dots.count
         delegate: Rectangle {
             required property int index
-            readonly property var pos: dots.asDice ? dots.dice[dots.count][index]
-                                                   : [index % dots.perRow, Math.floor(index / dots.perRow)]
+            // count and asDice can change a moment apart (e.g. 5 -> 8), so
+            // look the face up defensively and fall back to rows
+            readonly property var pos: {
+                const face = dots.asDice ? dots.dice[dots.count] : undefined
+                return face && face[index] ? face[index]
+                                           : [index % dots.perRow, Math.floor(index / dots.perRow)]
+            }
             readonly property real gridW: dots.asDice ? dots.cell * 3 : dots.cell * Math.min(dots.count, dots.perRow)
             readonly property real gridH: dots.asDice ? dots.cell * 3 : dots.cell * Math.ceil(dots.count / dots.perRow)
             readonly property bool isCrossed: index >= dots.count - dots.crossed

@@ -82,7 +82,8 @@ ActivityBase {
 | `onLevelStarted` | reset per-level state: clear spawned items, restart timers |
 | `onRoundStarted` | build a fresh puzzle |
 | `roundWon(item)` | solved: sound, star burst at `item`, pause, next round |
-| `point(item)` | one score in a continuous game (bubbles, typing), no pause |
+| `point(item)` | one score in a continuous game (bubbles, typing), no pause; counts towards `rounds` |
+| `sparkle(item)` | a star burst for progress inside a round (a sorted item, a found difference); counts nothing |
 | `miss(item)` | wrong: soft sound and a shake, never a penalty |
 | `param(key, fallback)` | level data |
 | `unit` | layout unit that follows the play area; size everything with it |

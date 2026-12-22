@@ -117,6 +117,12 @@ FocusScope {
             item.shake()
     }
 
+    // A little star burst on `item` that doesn't count as a point: for
+    // progress inside a round (a sorted sock, a found difference).
+    function sparkle(item, count) {
+        _burst(item, count || 4)
+    }
+
     function _burst(item, count) {
         let p = Qt.point(width / 2, height / 2)
         if (item && item.mapToItem)
