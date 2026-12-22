@@ -17,9 +17,8 @@ Item {
     readonly property var paths: ({
         home: "M3.5 11 L12 3.8 L20.5 11 M6 9 V20 H18 V9 M10 20 V14.5 H14 V20",
         help: "M8.8 9 A3.3 3.3 0 1 1 13.4 12 C12.5 12.5 12 13.1 12 14.2 V14.6 M12 18.6 L12 18.7",
-        // the arrow's corner sits exactly on the arc's end (at -45 degrees,
-        // where the arc runs down-right), so the head points along it
-        restart: "M19.3 12 A7.3 7.3 0 1 1 17.16 6.84 M17.16 3.14 V6.84 H13.46",
+        // the arc runs round to the top, then straight on into the head
+        restart: "M17.84 15.96 A7 7 0 1 1 11.5 6 L19.5 6 M16.6 3.1 L19.5 6 L16.6 8.9",
         settings: "M4 7 H20 M4 17 H20 M9 4.5 V9.5 M15 14.5 V19.5",
         left: "M15 4.5 L7.5 12 L15 19.5",
         right: "M9 4.5 L16.5 12 L9 19.5",
