@@ -1,0 +1,21 @@
+{
+    "id": "compare",
+    "title": "More or Less",
+    "category": "numbers",
+    "order": 72,
+    "accent": "#FF6B5B",
+    "description": "Which side has more? Which number is bigger?",
+    "instructions": "Look at both sides and tap the one with more, or with fewer, as Pip asks. In the last levels you pick the sign that goes between two numbers: the open mouth always eats the bigger number!",
+    "skills": ["comparing amounts", "more and fewer", "< = >"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "mode": "more", "max": 5, "show": "things" },
+    "levels": [
+        { "rounds": 6, "mode": "more",    "max": 5,  "show": "things", "hint": "Which side has more?" },
+        { "rounds": 6, "mode": "fewer",   "max": 5,  "show": "things", "hint": "Which side has fewer?" },
+        { "rounds": 8, "mode": "mixed",   "max": 10, "show": "things" },
+        { "rounds": 8, "mode": "more",    "max": 20, "show": "numbers", "hint": "Which number is bigger?" },
+        { "rounds": 8, "mode": "signs",   "max": 10, "show": "both",    "hint": "Pick the sign that fits" },
+        { "rounds": 8, "mode": "signs",   "max": 50, "show": "numbers" }
+    ]
+}

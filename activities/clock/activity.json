@@ -1,0 +1,20 @@
+{
+    "id": "clock",
+    "title": "What Time?",
+    "category": "world",
+    "order": 110,
+    "accent": "#3D9BE9",
+    "description": "Read the clock and pick the right time.",
+    "instructions": "The short hand shows the hour, the long hand shows the minutes. When the long hand points straight up, it is something o'clock. Pick the time the clock shows!",
+    "skills": ["telling time", "hours and minutes"],
+    "ageMin": 5,
+    "ageMax": 9,
+    "defaults": { "minutes": [0], "options": 3 },
+    "levels": [
+        { "rounds": 6, "minutes": [0],             "options": 3, "hint": "Look at the short hand" },
+        { "rounds": 6, "minutes": [0, 30],         "options": 3, "hint": "Half past: the long hand points down" },
+        { "rounds": 8, "minutes": [0, 15, 30, 45], "options": 4 },
+        { "rounds": 8, "step": 5,                  "options": 4, "hint": "Count the minutes in fives" },
+        { "rounds": 8, "step": 1,                  "options": 4 }
+    ]
+}

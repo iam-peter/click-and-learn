@@ -6,6 +6,13 @@ QtObject {
     readonly property string upper: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     readonly property string lower: "abcdefghijklmnopqrstuvwxyz"
     readonly property var shapes: ["circle", "square", "triangle", "star", "heart", "diamond", "hexagon", "drop"]
+    // Named paint colours: content, so they stay the same in every theme.
+    readonly property var colors: ({
+        red: "#E8483B", orange: "#FF9A2E", yellow: "#FFD23F", green: "#3BB273",
+        blue: "#3A86E8", purple: "#8E5CE6", pink: "#FF8FC0", brown: "#9A6A43",
+        black: "#2A2B47", white: "#FFFFFF", grey: "#A3A8B4"
+    })
+    readonly property var colorNames: Object.keys(colors)
     readonly property var keyboardRows: ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 
     // "A-E" -> ["A","B","C","D","E"], "fjdk" -> ["f","j","d","k"], "0-9" ...

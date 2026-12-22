@@ -1,0 +1,23 @@
+{
+    "id": "dotpath",
+    "title": "Dot to Dot",
+    "category": "numbers",
+    "order": 75,
+    "accent": "#9B6BF2",
+    "description": "Join the dots in order to draw a picture.",
+    "instructions": "Tap the dots in order: 1, then 2, then 3... A line follows you, and when every dot is joined you will see what you drew! Later you count in twos, in tens, backwards, or follow the alphabet.",
+    "skills": ["number order", "counting on", "alphabet order"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "dots": 8, "labels": "numbers" },
+    "levels": [
+        { "rounds": 3, "dots": 5,  "labels": "numbers", "hint": "Start at 1" },
+        { "rounds": 3, "dots": 10, "labels": "numbers" },
+        { "rounds": 3, "dots": 15, "labels": "numbers" },
+        { "rounds": 3, "dots": 20, "labels": "numbers" },
+        { "rounds": 3, "dots": 12, "labels": "letters", "hint": "Follow the alphabet: A, B, C..." },
+        { "rounds": 3, "dots": 10, "labels": "down",    "hint": "Count backwards!" },
+        { "rounds": 3, "dots": 12, "labels": "twos",    "hint": "Count in twos: 2, 4, 6..." },
+        { "rounds": 3, "dots": 10, "labels": "tens",    "hint": "Count in tens: 10, 20, 30..." }
+    ]
+}

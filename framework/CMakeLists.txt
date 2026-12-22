@@ -13,6 +13,7 @@ set_source_files_properties(
 qt_add_qml_module(SproutFramework
     URI Sprout
     VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/Sprout
     SOURCES
         src/activityregistry.h src/activityregistry.cpp
         src/progressstore.h src/progressstore.cpp
@@ -44,6 +45,12 @@ qt_add_qml_module(SproutFramework
         sounds/snap.wav
         sounds/flip.wav
         sounds/plop.wav
+        sounds/note0.wav
+        sounds/note1.wav
+        sounds/note2.wav
+        sounds/note3.wav
+        sounds/note4.wav
+        sounds/note5.wav
         fonts/Andika-Regular.ttf
         fonts/Andika-Bold.ttf
 )

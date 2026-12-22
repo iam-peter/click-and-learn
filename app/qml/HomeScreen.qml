@@ -10,7 +10,8 @@ FocusScope {
     property string category: ""
     readonly property var labels: ({
         mouse: "Mouse", keyboard: "Keyboard", letters: "Letters",
-        numbers: "Numbers", memory: "Memory", other: "More"
+        numbers: "Numbers", memory: "Memory", logic: "Logic",
+        world: "World", other: "More"
     })
     function labelFor(c) { return labels[c] || (c.charAt(0).toUpperCase() + c.slice(1)) }
 

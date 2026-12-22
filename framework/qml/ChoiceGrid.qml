@@ -26,6 +26,9 @@ Item {
     readonly property real spacing: tileSize * gap
     readonly property int rows: Math.ceil(options.length / Math.max(1, columns))
     property var colorFor: function(v, i) { return Theme.surface }
+    // Optional picture for a tile instead of text. Its root gets `value`
+    // (the option) and `tile` set, and fills the tile with a margin.
+    property Component face: null
     property string _buffer: ""
 
     signal chosen(var value, Item tile)
@@ -78,7 +81,7 @@ Item {
                 required property int index
                 width: grid.tileSize
                 height: grid.tileSize
-                text: grid.label(modelData)
+                text: grid.face ? "" : grid.label(modelData)
                 fontSize: grid.tileSize * (text.length > 2 ? 0.32 : 0.48)
                 color: grid.colorFor(modelData, index)
                 clickSound: false
@@ -92,6 +95,17 @@ Item {
                     easing.type: Easing.OutBack
                 }
                 onClicked: grid.chosen(modelData, tile)
+
+                Loader {
+                    anchors.fill: parent
+                    anchors.margins: tile.width * 0.16
+                    active: grid.face !== null
+                    sourceComponent: grid.face
+                    onLoaded: {
+                        if ("value" in item) item.value = tile.modelData
+                        if ("tile" in item) item.tile = tile
+                    }
+                }
             }
         }
     }

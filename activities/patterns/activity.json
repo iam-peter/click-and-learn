@@ -1,0 +1,20 @@
+{
+    "id": "patterns",
+    "title": "What's Next?",
+    "category": "logic",
+    "order": 100,
+    "accent": "#34B67A",
+    "description": "Spot the pattern and pick what comes next.",
+    "instructions": "The shapes in the row follow a pattern. Say it out loud: circle, star, circle, star... What comes next? Tap it!",
+    "skills": ["patterns", "sequences", "logic"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "patterns": "AB", "vary": "color", "length": 6, "options": 3 },
+    "levels": [
+        { "rounds": 6, "patterns": "AB",              "vary": "color", "length": 5, "options": 2, "hint": "What colour comes next?" },
+        { "rounds": 6, "patterns": "AB",              "vary": "shape", "length": 5, "options": 3, "hint": "What shape comes next?" },
+        { "rounds": 6, "patterns": "AB,AAB,ABB",      "vary": "both",  "length": 6, "options": 3 },
+        { "rounds": 8, "patterns": "ABC,AAB,AABB",    "vary": "both",  "length": 7, "options": 3 },
+        { "rounds": 8, "patterns": "ABC,ABCD,AABBC,ABAC", "vary": "both", "length": 8, "options": 4 }
+    ]
+}

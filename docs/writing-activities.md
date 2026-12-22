@@ -98,10 +98,14 @@ progress and runs the celebration. An activity never needs to know about it.
 - `Theme`: palette (`accent(i)`, `ink`, `surface`, ...), `font`, `lip(c)`,
   `on(c)` for readable text, `alpha(c, a)`
 - `Rng`: `int`, `pick`, `shuffle`, `sample`, `choices`, `numberChoices`,
-  `scatter` (non-overlapping positions)
-- `Content`: `chars("A-F")`, `shapes`, `keyboardRows`, `shapePath(kind)`
-- `Sfx.play(name)`: pop, good, bad, click, levelup, snap, flip, plop
-- `ChunkyButton`, `ChoiceGrid` (with keyboard typing via `typed(text)`),
+  `scatter` (non-overlapping positions, always exactly n) and `cellFor`
+  (the cell size `scatter` used, to size items to fit)
+- `Content`: `chars("A-F")`, `shapes`, `colors` / `colorNames` (paint
+  colours that don't change with the theme), `keyboardRows`, `shapePath(kind)`
+- `Sfx.play(name)`: pop, good, bad, click, levelup, snap, flip, plop, and
+  the musical notes note0 to note5 (C D E G A C)
+- `ChunkyButton`, `ChoiceGrid` (with keyboard typing via `typed(text)`, and
+  a `face` component to show pictures instead of text on the tiles),
   `ShapeItem`, `Dots`, `Mascot`, `Icon`, `Pips`, `Toggle`, `Confetti`
 - `Speech`, `Prefs`, `Progress`, `ActivityRegistry`
 

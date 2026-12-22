@@ -12,6 +12,7 @@ ActivityBase {
     property string kind: "star"
     property color tint: Theme.accent(1)
     property int tapped: 0
+    property real cellSize: 100
 
     onRoundStarted: {
         answer = Rng.int(param("min", 1), param("max", 5))
@@ -19,8 +20,9 @@ ActivityBase {
         tint = Theme.accent(Rng.int(0, 5))
         tapped = 0
         const cell = Math.min(field.width, field.height) / (answer > 10 ? 4 : answer > 5 ? 3.2 : 2.6)
+        cellSize = Rng.cellFor(answer, field.width, field.height, cell)
         spots = []
-        spots = Rng.scatter(answer, field.width, field.height, Math.min(cell, Math.sqrt(field.width * field.height / (answer * 1.6))))
+        spots = Rng.scatter(answer, field.width, field.height, cellSize)
         choices.options = Rng.numberChoices(answer, param("options", 3), 1, Math.max(param("max", 5) + 2, 5))
     }
 
@@ -61,7 +63,7 @@ ActivityBase {
                     required property var modelData
                     required property int index
                     property int countedAs: 0
-                    readonly property real size: Math.min(field.width, field.height) / (act.answer > 10 ? 5.2 : act.answer > 5 ? 4.2 : 3.4)
+                    readonly property real size: act.cellSize * 0.74
                     width: size
                     height: size
                     x: modelData.x - size / 2

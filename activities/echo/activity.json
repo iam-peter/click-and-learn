@@ -1,0 +1,21 @@
+{
+    "id": "echo",
+    "title": "Echo",
+    "category": "memory",
+    "order": 85,
+    "accent": "#AE86FF",
+    "description": "Listen to Pip's little tune, then play it back.",
+    "instructions": "Pip plays a little tune on the coloured pads. Watch and listen, then tap the pads in the same order. You can also use the number keys. If you get muddled, Pip plays it again.",
+    "skills": ["memory", "listening", "sequences"],
+    "ageMin": 3,
+    "ageMax": 10,
+    "defaults": { "pads": 4, "length": 3, "speed": 650 },
+    "levels": [
+        { "rounds": 4, "pads": 3, "length": 2, "speed": 750, "hint": "Watch, listen, then copy Pip" },
+        { "rounds": 4, "pads": 4, "length": 3, "speed": 700 },
+        { "rounds": 5, "pads": 4, "length": 4, "speed": 650 },
+        { "rounds": 5, "pads": 5, "length": 5, "speed": 600 },
+        { "rounds": 5, "pads": 6, "length": 6, "speed": 520 },
+        { "rounds": 5, "pads": 6, "length": 8, "speed": 450 }
+    ]
+}

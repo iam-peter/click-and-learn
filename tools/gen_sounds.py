@@ -95,4 +95,9 @@ save("levelup", mix(*[tone(lambda t, f=note(n): f, 0.5, decay=0.18, harmonics=be
 save("flip", noise(0.09, 0.03, 0.35), 0.35)
 save("plop", tone(lambda t: 420 * math.exp(-t * 14) + 120, 0.16, decay=0.05), 0.5)
 
+# Six pentatonic notes (C D E G A C) for musical activities: note0..note5.
+for i, n in enumerate((72, 74, 76, 79, 81, 84)):
+    save(f"note{i}", mix(tone(lambda t, f=note(n): f, 0.6, attack=0.006, decay=0.22, harmonics=(1.0, 0.4, 0.15)),
+                         tone(lambda t, f=note(n) * 2: f, 0.3, decay=0.08), offsets=[0, 0]), 0.5)
+
 print("wrote", ", ".join(sorted(p.name for p in OUT.glob("*.wav"))))

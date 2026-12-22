@@ -9,7 +9,8 @@ import Sprout
 Item {
     id: sfx
 
-    readonly property var names: ["pop", "good", "bad", "click", "levelup", "snap", "flip", "plop"]
+    readonly property var names: ["pop", "good", "bad", "click", "levelup", "snap", "flip", "plop",
+                                  "note0", "note1", "note2", "note3", "note4", "note5"]
     readonly property int voices: 3
     property var _next: ({})
 

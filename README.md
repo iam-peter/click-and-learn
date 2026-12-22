@@ -1,8 +1,8 @@
 # Sprout
 
 A Qt 6 / QtQuick framework for learning activities for small kids, plus an
-app that ships a first set of activities: mouse skills, keyboard, letters,
-counting, sums and memory.
+app that ships sixteen activities: mouse skills, keyboard, letters and words,
+numbers, time, colours, logic and memory.
 
 The framework is deliberately split from the look: activities are small QML
 files that describe *rules*; colours, shapes, sounds and fonts come from a
@@ -59,6 +59,14 @@ docs/           how to write an activity
 | `counting` | numbers | count scattered shapes, tap them to count aloud |
 | `sums` | numbers | plus, minus, times, with dot pictures |
 | `memory` | memory | pairs: shapes, numbers, number↔dots, A↔a, sum↔result |
+| `words` | letters | build words from letter tiles, by tapping or typing; copy or listen |
+| `dotpath` | numbers | join the dots in order to draw a picture: 1-20, A-Z, twos, tens, backwards |
+| `compare` | numbers | which side has more or fewer, then < = > between numbers |
+| `echo` | memory | repeat Pip's tune on musical pads |
+| `colors` | world | match colours, read colour words, predict paint mixes |
+| `clock` | world | read an analogue clock: o'clock, half past, quarters, minutes |
+| `patterns` | logic | complete repeating patterns of colours and shapes |
+| `maze` | logic | walk Pip through a generated maze with arrow keys or taps |
 
 Writing a new one takes a manifest and one QML file: see
 [docs/writing-activities.md](docs/writing-activities.md).

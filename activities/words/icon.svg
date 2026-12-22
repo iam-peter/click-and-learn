@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g font-family="Andika, sans-serif" font-weight="bold" font-size="22" text-anchor="middle">
+    <rect x="10" y="22" width="24" height="28" rx="6" fill="#FFE08A"/><text x="22" y="43" fill="#2A2B47">c</text>
+    <rect x="38" y="22" width="24" height="28" rx="6" fill="#FFE08A"/><text x="50" y="43" fill="#2A2B47">a</text>
+    <rect x="66" y="22" width="24" height="28" rx="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="66" y="22" width="24" height="28" rx="6" fill="none" stroke="#2A2B47" stroke-opacity="0.25" stroke-width="2"/>
+    <rect x="22" y="62" width="22" height="22" rx="6" fill="#FFFFFF"/><text x="33" y="80" fill="#3D9BE9">t</text>
+    <rect x="52" y="62" width="22" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.4"/>
+  </g>
+</svg>

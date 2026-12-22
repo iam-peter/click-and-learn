@@ -1,0 +1,21 @@
+{
+    "id": "maze",
+    "title": "Pip's Path",
+    "category": "logic",
+    "order": 105,
+    "accent": "#34B67A",
+    "description": "Guide Pip through the maze to the flower.",
+    "instructions": "Help Pip find the way to the flower! Use the arrow keys, or tap the maze where Pip should walk. Pip walks straight until a wall is in the way.",
+    "skills": ["arrow keys", "planning", "spatial thinking"],
+    "ageMin": 3,
+    "ageMax": 9,
+    "defaults": { "cols": 5, "rows": 4 },
+    "levels": [
+        { "rounds": 3, "cols": 4,  "rows": 3, "hint": "Use the arrow keys, or tap where to go" },
+        { "rounds": 3, "cols": 6,  "rows": 4 },
+        { "rounds": 3, "cols": 8,  "rows": 5 },
+        { "rounds": 3, "cols": 10, "rows": 6 },
+        { "rounds": 3, "cols": 13, "rows": 8 },
+        { "rounds": 3, "cols": 16, "rows": 10 }
+    ]
+}

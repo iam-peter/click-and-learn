@@ -35,7 +35,14 @@ QtObject {
     }
 
     // n non-overlapping slots in a w x h area, each {x, y} at a cell centre.
+    // The cell shrinks if n would not fit; read it back with cellFor().
+    function cellFor(n, w, h, cell) {
+        while (cell > 2 && Math.floor(w / cell) * Math.floor(h / cell) < n)
+            cell *= 0.92
+        return cell
+    }
     function scatter(n, w, h, cell) {
+        cell = cellFor(n, w, h, cell)
         const cols = Math.max(1, Math.floor(w / cell)), rows = Math.max(1, Math.floor(h / cell))
         const cells = []
         for (let r = 0; r < rows; ++r)
