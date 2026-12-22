@@ -1,7 +1,7 @@
 # Sprout
 
 A Qt 6 / QtQuick framework for learning activities for small kids, plus an
-app that ships seventeen activities: mouse skills, keyboard, letters and words,
+app that ships eighteen activities: mouse skills, keyboard, letters and words,
 numbers, time, colours, logic and memory.
 
 The framework is deliberately split from the look: activities are small QML
@@ -89,6 +89,7 @@ docs/           how to write an activity
 | `bubbles` | mouse | pop rising bubbles, by hovering first, then clicking |
 | `shapes` | mouse | drag shapes into matching holes |
 | `uncover` | mouse | sweep the pointer to wipe tiles off a hidden picture |
+| `road` | mouse | guide Pip along a winding path without stepping off it; later holding the button |
 | `typing` | keyboard | catch falling letters by pressing their keys, keyboard map shows where |
 | `letters` | letters | find the matching letter: same, upper↔lower, print↔Schreibschrift |
 | `counting` | numbers | count scattered shapes, tap them to count aloud |

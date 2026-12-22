@@ -1,0 +1,22 @@
+{
+    "id": "road",
+    "title": "Garden Path",
+    "category": "mouse",
+    "order": 25,
+    "accent": "#FF9A2E",
+    "description": "Guide Pip along a winding path without stepping off.",
+    "instructions": "Put the mouse (or your finger) on Pip and walk him along the path to the star. Stay on the path! If you step off, Pip goes back to the last flag. Later you hold the mouse button down while you walk; let go to rest, then press on Pip to carry on.",
+    "skills": ["steady hand", "mouse control", "concentration"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "hover": true, "shape": "wave", "bends": 3, "width": 2.2, "flags": 1 },
+    "levels": [
+        { "rounds": 3, "hover": true,  "shape": "wave",  "bends": 2, "width": 2.8, "flags": 1, "hint": "Move onto Pip, then walk him to the star" },
+        { "rounds": 3, "hover": true,  "shape": "wave",  "bends": 4, "width": 2.3, "flags": 1 },
+        { "rounds": 3, "hover": true,  "shape": "snake", "bends": 2, "width": 2.1, "flags": 2, "hint": "Round the bend!" },
+        { "rounds": 3, "hover": false, "shape": "wave",  "bends": 4, "width": 2.2, "flags": 2, "hint": "Now hold the mouse button down while you walk" },
+        { "rounds": 3, "hover": false, "shape": "snake", "bends": 3, "width": 1.8, "flags": 2 },
+        { "rounds": 3, "hover": false, "shape": "wave",  "bends": 7, "width": 1.5, "flags": 2 },
+        { "rounds": 3, "hover": false, "shape": "snake", "bends": 4, "width": 1.3, "flags": 1, "hint": "A long, narrow path" }
+    ]
+}
