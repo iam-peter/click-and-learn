@@ -101,28 +101,9 @@
         },
         {
             "rounds": 6,
-            "mode": "listen",
-            "extra": 2,
-            "words": [
-                "cat",
-                "dog",
-                "sun",
-                "fish",
-                "duck",
-                "frog",
-                "milk",
-                "star",
-                "moon",
-                "cake"
-            ],
-            "hint": "Listen, then build the word"
-        },
-        {
-            "rounds": 6,
             "mode": "read",
             "model": "script",
             "extra": 1,
-            "language": "de_DE",
             "words": [
                 "Oma",
                 "Opa",
@@ -149,7 +130,6 @@
             "slotFont": "script",
             "tileFont": "script",
             "extra": 2,
-            "language": "de_DE",
             "words": [
                 "Oma",
                 "Opa",
@@ -176,7 +156,6 @@
             "slotFont": "script",
             "tileFont": "script",
             "extra": 3,
-            "language": "de_DE",
             "words": [
                 "Sonne",
                 "Apfel",

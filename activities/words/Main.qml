@@ -3,7 +3,6 @@ import Sprout
 
 // Spelling: build a word from shuffled letter tiles, by tapping or typing.
 //   mode "copy"   - the word is shown faintly in the slots
-//   mode "listen" - only spoken (shown faintly anyway without a voice)
 //   mode "read"   - slots start empty; read the word from the model line
 // "model": "script" writes the whole word joined-up above the slots, and
 // "slotFont" / "tileFont" pick print or Schreibschrift for each part.
@@ -12,7 +11,6 @@ import Sprout
 ActivityBase {
     id: act
 
-    readonly property bool listening: param("mode", "copy") === "listen" && Prefs.voice && Speech.available
     property string word: "cat"
     property int next: 0
     property var tiles: []      // [{ch, used}]
@@ -20,7 +18,7 @@ ActivityBase {
     readonly property string model: param("model", "")
     readonly property string slotFont: param("slotFont", "print")
     readonly property string tileFont: param("tileFont", "print")
-    readonly property bool ghosts: mode === "copy" || (mode === "listen" && !listening)
+    readonly property bool ghosts: mode === "copy"
 
     onRoundStarted: {
         word = Rng.pick(param("words", ["cat"]).filter(w => w !== word))
@@ -28,10 +26,7 @@ ActivityBase {
         const letters = word.split("")
         const extras = Rng.sample(Content.lower.split("").filter(c => word.toLowerCase().indexOf(c) < 0), param("extra", 0))
         tiles = Rng.shuffle(letters.concat(extras)).map(c => ({ ch: c, used: false }))
-        sayWord()
     }
-
-    function sayWord() { say(word) }
 
     function put(ch, tileItem) {
         if (locked || next >= word.length)
@@ -48,10 +43,8 @@ ActivityBase {
         tiles = t
         Sfx.play("pop")
         next++
-        if (next === word.length) {
-            say(word)
+        if (next === word.length)
             roundWon(slotRow)
-        }
     }
 
     Keys.onPressed: (event) => {
@@ -63,23 +56,13 @@ ActivityBase {
         }
     }
 
-    ChunkyButton {
-        id: speaker
-        visible: Prefs.voice && Features.speech
-        anchors.horizontalCenter: parent.horizontalCenter
-        y: act.height * 0.02
-        width: act.unit * (act.model !== "" ? 1.4 : 1.8)
-        height: width
-        icon: "speaker"
-        onClicked: act.sayWord()
-    }
-
     // the whole word, joined-up
     Text {
         id: modelWord
         visible: act.model !== ""
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: speaker.bottom
+        anchors.top: parent.top
+        anchors.topMargin: act.height * 0.04
         text: act.word
         color: Theme.ink
         font.family: Theme.fontNamed(act.model)

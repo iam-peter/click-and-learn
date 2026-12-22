@@ -1,16 +1,14 @@
 import QtQuick
 import Sprout
 
-// Letters: match a shown (or spoken) letter among a few choices.
+// Letters: match a shown letter among a few choices.
 //   mode "same"    - find the identical letter
 //   mode "toLower" - shown upper case, find lower case
 //   mode "toUpper" - shown lower case, find upper case
-//   mode "listen"  - only spoken (falls back to "same" without a voice)
 ActivityBase {
     id: act
 
     readonly property string mode: param("mode", "same")
-    readonly property bool listening: mode === "listen" && Prefs.voice && Speech.available
     property string prompt: ""
     property string answer: ""
     readonly property string promptFont: param("promptFont", "print")
@@ -35,10 +33,7 @@ ActivityBase {
         }
         choices.options = opts
         promptCard.bounce()
-        sayPrompt()
     }
-
-    function sayPrompt() { say("Find the letter " + prompt.toUpperCase()) }
 
     function choose(value, tile) {
         if (locked)
@@ -64,11 +59,10 @@ ActivityBase {
         height: width
         color: act.accent
         clickSound: false
-        text: act.listening ? "" : act.prompt
-        icon: act.listening ? "speaker" : ""
+        text: act.prompt
         fontSize: width * 0.62 * Theme.fontScale(act.promptFont)
         fontFamily: Theme.fontNamed(act.promptFont)
-        onClicked: act.sayPrompt()
+        onClicked: bounce()
     }
 
     ChoiceGrid {

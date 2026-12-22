@@ -24,12 +24,12 @@ needed.
     "order": 25,
     "accent": "#FF7EB3",
     "description": "One line for the card.",
-    "instructions": "What the help panel shows and speaks.",
+    "instructions": "What the help panel shows.",
     "skills": ["colours"],
     "ageMin": 3, "ageMax": 6,
     "defaults": { "options": 3 },
     "levels": [
-        { "rounds": 5, "options": 2, "hint": "Shown and spoken when the level starts" },
+        { "rounds": 5, "options": 2, "hint": "Shown when the level starts" },
         { "rounds": 6, "options": 4 }
     ]
 }
@@ -84,7 +84,6 @@ ActivityBase {
 | `roundWon(item)` | solved: sound, star burst at `item`, pause, next round |
 | `point(item)` | one score in a continuous game (bubbles, typing), no pause |
 | `miss(item)` | wrong: soft sound and a shake, never a penalty |
-| `say(text)` | speak, if voice is on and available |
 | `param(key, fallback)` | level data |
 | `unit` | layout unit that follows the play area; size everything with it |
 | `locked` / `running` | ignore input while feedback plays; run timers only while `running` |
@@ -107,16 +106,13 @@ progress and runs the celebration. An activity never needs to know about it.
 - `ChunkyButton`, `ChoiceGrid` (with keyboard typing via `typed(text)`, and
   a `face` component to show pictures instead of text on the tiles),
   `ShapeItem`, `Dots`, `Mascot`, `Icon`, `Pips`, `Toggle`, `Confetti`
-- `Speech`, `Prefs`, `Progress`, `ActivityRegistry`
-- `Features`: `sound`, `speech` and `web` say what this build can do. Sfx
-  and `say()` are safe to call regardless (they stay silent), but an
-  activity built around listening should offer a fallback when
-  `Features.speech` is false, as Word Builder's listen mode does
+- `Prefs`, `Progress`, `ActivityRegistry`
+- `Features`: `sound` and `web` say what this build can do. `Sfx.play` is
+  safe to call regardless (it stays silent without sound)
 - `Theme.script` is the Schreibschrift font (Playwrite DE SAS);
   `Theme.fontNamed("script"|"print")` and `Theme.fontScale(name)` let level
   data pick a font. `ChoiceGrid.fontName` and `ChunkyButton.fontFamily`
-  take them. A level or manifest `"language": "de_DE"` sets the voice
-  for `say()`
+  take them
 
 ## Themes
 

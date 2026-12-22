@@ -9,8 +9,6 @@ Panel {
     function open(manifest) {
         info = manifest
         shown = true
-        if (Prefs.voice && manifest)
-            Speech.say(manifest.instructions || manifest.description || "")
     }
 
     Column {
@@ -54,12 +52,6 @@ Panel {
         Row {
             anchors.right: parent.right
             spacing: Theme.px(16)
-            ChunkyButton {
-                width: Theme.px(64); height: width
-                icon: "speaker"
-                visible: Prefs.voice && Features.speech
-                onClicked: Speech.say(help.info.instructions || help.info.description || "")
-            }
             ChunkyButton {
                 width: Theme.px(160); height: Theme.px(64)
                 color: Theme.good

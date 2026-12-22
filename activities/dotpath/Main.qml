@@ -86,7 +86,6 @@ ActivityBase {
         next = 0
         done = false
         idle.restart()
-        say("Start at " + labels[0])
     }
 
     function tap(i, dot) {
@@ -101,7 +100,6 @@ ActivityBase {
         idle.restart()
         if (next === points.length) {
             done = true
-            say(pictureNames[picture])
             roundWon(board)
         }
     }

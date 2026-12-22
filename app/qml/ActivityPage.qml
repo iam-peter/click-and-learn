@@ -26,7 +26,6 @@ FocusScope {
     }
 
     function close() {
-        Speech.stop()
         loader.source = ""
         info = null
     }
@@ -183,8 +182,6 @@ FocusScope {
         function show(text) {
             toastText.text = text
             toastAnim.restart()
-            // UI hints are in the app's language, not the level's
-            if (Prefs.voice) Speech.say(text)
         }
         Text {
             id: toastText

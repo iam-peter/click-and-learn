@@ -31,7 +31,6 @@ ActivityBase {
         covered = 0
         ink.clear()
         guide.requestPaint()
-        say(text)
     }
 
     function clearInk() {
@@ -47,7 +46,6 @@ ActivityBase {
         covered = r.covered
         if (r.outside > Math.max(6, targetCount * 0.25)) {
             miss(board)
-            say("Stay on the track")
             clearInk()
             return
         }
@@ -55,7 +53,6 @@ ActivityBase {
             done = true
             guide.requestPaint()
             Sfx.play("levelup")
-            say(text)
             roundWon(board)
         }
     }

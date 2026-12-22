@@ -18,6 +18,6 @@
         { "rounds": 8, "chars": "a-z",    "font": "script", "track": 0.14 },
         { "rounds": 8, "chars": "A-Z",    "font": "script", "track": 0.14, "hint": "Big letters in Schreibschrift" },
         { "rounds": 6, "words": ["Oma", "Opa", "Ei", "Uhr", "Igel", "Maus", "Hund", "Mama", "Papa"], "font": "script", "track": 0.13,
-          "language": "de_DE", "hint": "Write a whole word in one go" }
+          "hint": "Write a whole word in one go" }
     ]
 }

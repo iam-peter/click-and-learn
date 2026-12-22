@@ -30,7 +30,6 @@ ActivityBase {
         if (locked)
             return
         if (value === answer) {
-            say(String(answer))
             roundWon(tile)
         } else {
             miss(tile)
@@ -97,7 +96,6 @@ ActivityBase {
                                 return
                             thing.countedAs = ++act.tapped
                             Sfx.play("pop")
-                            act.say(String(thing.countedAs))
                         }
                     }
                 }

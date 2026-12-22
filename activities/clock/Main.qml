@@ -27,14 +27,12 @@ ActivityBase {
             fmt(wrapH(hour + Rng.between(2, 5)), minute)
         ].filter((t, i, a) => t !== answer && a.indexOf(t) === i)
         grid.options = Rng.shuffle([answer].concat(Rng.sample(tricky, param("options", 3) - 1)))
-        say(minute === 0 ? "What time is it?" : "What time does the clock show?")
     }
 
     function choose(value, tile) {
         if (locked)
             return
         if (value === fmt(hour, minute)) {
-            say(minute === 0 ? hour + " o'clock" : value)
             roundWon(tile)
         } else {
             miss(tile)

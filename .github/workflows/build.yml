@@ -14,7 +14,7 @@ env:
   # 6.11 moved Windows packages to a layout aqtinstall can't read yet.
   QT_VERSION: 6.10.2
   EMSDK_VERSION: 4.0.7   # must match the Qt version's recommended emscripten
-  QT_MODULES: qtmultimedia qtspeech
+  QT_MODULES: qtmultimedia
 
 concurrency:
   group: build-${{ github.ref }}
@@ -63,7 +63,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ninja-build libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
-            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libvulkan-dev libspeechd2 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libvulkan-dev \
             libpulse-dev libasound2-dev
 
       - name: MSVC environment

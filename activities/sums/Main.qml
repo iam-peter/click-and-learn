@@ -31,7 +31,6 @@ ActivityBase {
         }
         reveal.text = "?"
         choices.options = Rng.numberChoices(answer, param("options", 3), 0, Math.max(max, 6))
-        say(a + (op === "+" ? " plus " : op === "-" ? " minus " : " times ") + b)
     }
 
     function choose(value, tile) {

@@ -22,14 +22,9 @@ ActivityBase {
             mix = Rng.pick(mixes)
             answer = mix[2]
             pool = ["orange", "green", "purple", "pink", "grey", "brown"]
-            say(mix[0] + " and " + mix[1] + " make?")
         } else {
             pool = param("colors", "red,yellow,blue").split(",")
             answer = Rng.pick(pool)
-            if (mode === "word")
-                say(answer)
-            else
-                say("Find this colour")
         }
         grid.options = Rng.choices(answer, pool, Math.min(param("options", 3), pool.length))
         easel.bounce()
@@ -39,7 +34,6 @@ ActivityBase {
         if (locked)
             return
         if (value === answer) {
-            say(answer)
             roundWon(tile)
         } else {
             miss(tile)
@@ -84,7 +78,6 @@ ActivityBase {
         width: act.mode === "mix" ? Math.min(act.width * 0.7, act.height * 0.75) : Math.min(act.width * 0.5, act.height * 0.42)
         height: act.height * 0.38
         clickSound: false
-        onClicked: act.say(act.mode === "mix" ? act.mix[0] + " and " + act.mix[1] : act.answer)
 
         Splat {
             visible: act.mode === "match"

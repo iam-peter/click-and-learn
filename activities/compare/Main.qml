@@ -25,12 +25,8 @@ ActivityBase {
         kind = Rng.pick(Content.shapes)
         leftPanel.relayout()
         rightPanel.relayout()
-        if (signs) {
+        if (signs)
             sign.text = "?"
-            say(leftCount + " and " + rightCount)
-        } else {
-            say(prompt.text)
-        }
     }
 
     function pickSide(isLeft, panel) {
@@ -52,7 +48,6 @@ ActivityBase {
         const answer = leftCount < rightCount ? "<" : leftCount > rightCount ? ">" : "="
         if (value === answer) {
             sign.text = value
-            say(leftCount + (value === "<" ? " is less than " : value === ">" ? " is more than " : " equals ") + rightCount)
             roundWon(tile)
         } else {
             miss(tile)

@@ -5,7 +5,7 @@
     "order": 90,
     "accent": "#FF9A2E",
     "description": "Learn colours, their names, and how paints mix.",
-    "instructions": "Look at the paint on the easel and find the same colour. Later you read or hear the colour's name, and at the end you find out what two paints make when you mix them!",
+    "instructions": "Look at the paint on the easel and find the same colour. Later you read the colour's name, and at the end you find out what two paints make when you mix them!",
     "skills": ["colours", "colour words", "mixing"],
     "ageMin": 2,
     "ageMax": 7,

@@ -117,12 +117,6 @@ FocusScope {
             item.shake()
     }
 
-    // Speaks in the level's (or manifest's) "language", e.g. "de_DE".
-    function say(text) {
-        if (Prefs.voice)
-            Speech.say(text, param("language", manifest.language || ""))
-    }
-
     function _burst(item, count) {
         let p = Qt.point(width / 2, height / 2)
         if (item && item.mapToItem)

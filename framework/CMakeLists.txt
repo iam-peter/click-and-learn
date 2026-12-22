@@ -29,7 +29,6 @@ qt_add_qml_module(SproutFramework
         src/activityregistry.h src/activityregistry.cpp
         src/progressstore.h src/progressstore.cpp
         src/prefs.h src/prefs.cpp
-        src/speech.h src/speech.cpp
         src/buildfeatures.h
     QML_FILES
         qml/Theme.qml
@@ -63,9 +62,4 @@ target_link_libraries(SproutFramework PUBLIC
 if(TARGET Qt6::Multimedia)
     target_link_libraries(SproutFramework PUBLIC Qt6::Multimedia)
     target_compile_definitions(SproutFramework PUBLIC SPROUT_HAVE_SOUND)
-endif()
-
-if(TARGET Qt6::TextToSpeech)
-    target_link_libraries(SproutFramework PRIVATE Qt6::TextToSpeech)
-    target_compile_definitions(SproutFramework PUBLIC SPROUT_HAVE_TTS)
 endif()

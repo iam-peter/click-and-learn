@@ -26,14 +26,6 @@ Panel {
         }
         Toggle {
             width: parent.width
-            visible: Features.speech
-            icon: "help"
-            text: "Voice"
-            checked: Prefs.voice
-            onToggled: (on) => Prefs.voice = on
-        }
-        Toggle {
-            width: parent.width
             icon: "moon"
             text: "Night colours"
             checked: Theme.name === "dusk"
