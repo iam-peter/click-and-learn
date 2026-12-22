@@ -1,0 +1,20 @@
+{
+    "id": "bubbles",
+    "title": "Bubble Pop",
+    "category": "mouse",
+    "order": 10,
+    "accent": "#3D9BE9",
+    "description": "Move and click to pop floating bubbles.",
+    "instructions": "Bubbles are floating up! Touch them with the mouse pointer to pop them before they fly away.",
+    "skills": ["moving the mouse", "clicking"],
+    "ageMin": 2,
+    "ageMax": 5,
+    "defaults": { "speed": 1.0, "spawnMs": 1300, "size": 2.6, "hover": false },
+    "levels": [
+        { "rounds": 8,  "hover": true, "speed": 0.6, "size": 3.4, "spawnMs": 1500, "hint": "Just move the mouse over a bubble" },
+        { "rounds": 8,  "speed": 0.7, "size": 3.0, "hint": "Now click a bubble to pop it" },
+        { "rounds": 12, "speed": 1.0, "size": 2.5 },
+        { "rounds": 15, "speed": 1.3, "size": 2.0, "spawnMs": 1000 },
+        { "rounds": 20, "speed": 1.7, "size": 1.6, "spawnMs": 800 }
+    ]
+}

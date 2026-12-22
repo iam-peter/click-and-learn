@@ -1,0 +1,20 @@
+{
+    "id": "shapes",
+    "title": "Shape Homes",
+    "category": "mouse",
+    "order": 20,
+    "accent": "#9B6BF2",
+    "description": "Drag every shape into its matching home.",
+    "instructions": "Every shape has a home. Hold a shape with the mouse button, drag it onto the hole that looks the same, and let go.",
+    "skills": ["drag and drop", "shapes"],
+    "ageMin": 3,
+    "ageMax": 6,
+    "defaults": { "count": 3, "hint": "", "colorHints": true },
+    "levels": [
+        { "rounds": 3, "count": 2, "hint": "Drag a shape to its home" },
+        { "rounds": 3, "count": 3 },
+        { "rounds": 4, "count": 4, "colorHints": false },
+        { "rounds": 4, "count": 5, "colorHints": false },
+        { "rounds": 5, "count": 6, "colorHints": false }
+    ]
+}

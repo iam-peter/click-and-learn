@@ -1,0 +1,22 @@
+{
+    "id": "letters",
+    "title": "Letter Hunt",
+    "category": "letters",
+    "order": 50,
+    "accent": "#FF6B5B",
+    "description": "Find the letter that matches.",
+    "instructions": "Look at the big letter at the top, then find the same letter below and tap it. You can also press it on the keyboard. Later the little letters join in!",
+    "skills": ["letter shapes", "upper and lower case"],
+    "ageMin": 3,
+    "ageMax": 7,
+    "defaults": { "pool": "A-Z", "options": 3, "mode": "same" },
+    "levels": [
+        { "rounds": 6, "pool": "A-F", "options": 3, "mode": "same", "hint": "Find the same letter" },
+        { "rounds": 6, "pool": "A-M", "options": 4, "mode": "same" },
+        { "rounds": 8, "pool": "A-Z", "options": 4, "mode": "same" },
+        { "rounds": 8, "pool": "a-z", "options": 4, "mode": "same" },
+        { "rounds": 8, "pool": "A-Z", "options": 3, "mode": "toLower", "hint": "Find the little letter" },
+        { "rounds": 8, "pool": "A-Z", "options": 4, "mode": "toUpper", "hint": "Find the big letter" },
+        { "rounds": 8, "pool": "A-Z", "options": 5, "mode": "listen", "hint": "Listen and find the letter" }
+    ]
+}

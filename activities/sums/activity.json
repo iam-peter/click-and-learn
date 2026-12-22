@@ -1,0 +1,22 @@
+{
+    "id": "sums",
+    "title": "Plus & Minus",
+    "category": "numbers",
+    "order": 70,
+    "accent": "#3D9BE9",
+    "description": "Solve little sums with dots to help.",
+    "instructions": "Work out the answer and tap it, or type it on the keyboard. The dots under each number help you count. For minus, the crossed-out dots are taken away.",
+    "skills": ["addition", "subtraction", "number sense"],
+    "ageMin": 5,
+    "ageMax": 9,
+    "defaults": { "ops": "+", "max": 5, "dots": true, "options": 3 },
+    "levels": [
+        { "rounds": 6, "ops": "+",   "max": 5,  "dots": true,  "options": 3, "hint": "Add the dots together" },
+        { "rounds": 6, "ops": "+",   "max": 10, "dots": true,  "options": 4 },
+        { "rounds": 6, "ops": "-",   "max": 6,  "dots": true,  "options": 3, "hint": "Take dots away" },
+        { "rounds": 8, "ops": "-",   "max": 10, "dots": true,  "options": 4 },
+        { "rounds": 8, "ops": "+-",  "max": 10, "dots": false, "options": 4 },
+        { "rounds": 8, "ops": "+-",  "max": 20, "dots": false, "options": 4 },
+        { "rounds": 8, "ops": "x",   "max": 25, "dots": false, "options": 4, "hint": "Times tables!" }
+    ]
+}

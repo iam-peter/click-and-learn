@@ -1,0 +1,21 @@
+{
+    "id": "counting",
+    "title": "How Many?",
+    "category": "numbers",
+    "order": 60,
+    "accent": "#FFB830",
+    "description": "Count the shapes and pick the number.",
+    "instructions": "Count all the shapes. Touch each one while you count if it helps! Then pick the right number, or type it on the keyboard.",
+    "skills": ["counting", "number symbols"],
+    "ageMin": 3,
+    "ageMax": 6,
+    "defaults": { "min": 1, "max": 5, "options": 3 },
+    "levels": [
+        { "rounds": 6, "min": 1, "max": 3,  "options": 3, "hint": "Count the shapes" },
+        { "rounds": 6, "min": 2, "max": 5,  "options": 3 },
+        { "rounds": 8, "min": 3, "max": 7,  "options": 4 },
+        { "rounds": 8, "min": 5, "max": 10, "options": 4 },
+        { "rounds": 8, "min": 8, "max": 15, "options": 4 },
+        { "rounds": 8, "min": 10, "max": 20, "options": 5 }
+    ]
+}

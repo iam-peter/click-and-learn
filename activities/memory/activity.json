@@ -1,0 +1,22 @@
+{
+    "id": "memory",
+    "title": "Pairs",
+    "category": "memory",
+    "order": 80,
+    "accent": "#FF7EB3",
+    "description": "Flip cards and find the matching pairs.",
+    "instructions": "Turn over two cards. If they belong together they stay open, if not they turn back. Remember where everything is and find all the pairs!",
+    "skills": ["memory", "shapes", "letters", "numbers"],
+    "ageMin": 3,
+    "ageMax": 10,
+    "defaults": { "pairs": 4, "set": "shapes" },
+    "levels": [
+        { "rounds": 1, "pairs": 3,  "set": "shapes",  "hint": "Find two cards that are the same" },
+        { "rounds": 1, "pairs": 4,  "set": "shapes" },
+        { "rounds": 1, "pairs": 6,  "set": "numbers" },
+        { "rounds": 1, "pairs": 6,  "set": "count",   "hint": "Match each number with its dots" },
+        { "rounds": 1, "pairs": 8,  "set": "case",    "hint": "Match big and little letters" },
+        { "rounds": 1, "pairs": 8,  "set": "sums",    "hint": "Match each sum with its answer" },
+        { "rounds": 1, "pairs": 10, "set": "shapes" }
+    ]
+}
