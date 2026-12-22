@@ -456,8 +456,8 @@ ActivityBase {
                 ctx.lineWidth = Math.max(3, w * 0.09)
                 ctx.stroke()
                 ctx.setLineDash([])
-                // ponds
-                ctx.lineCap = "butt"
+                // ponds: round ends, like the path, so the water stays
+                // inside it even where a pond starts on a sharp bend
                 for (const pond of act.ponds) {
                     trace(pond.from, pond.to)
                     ctx.strokeStyle = board.water
@@ -578,7 +578,8 @@ ActivityBase {
         }
 
         // gates: two leaves that swing shut across the path, lamps on the
-        // posts (green open, yellow about to shut, red shut)
+        // posts (green open, yellow about to shut, red shut). The lamp is
+        // the only warning: the leaves stay still until they swing.
         Repeater {
             model: act.gates.length
             delegate: Item {
@@ -590,18 +591,9 @@ ActivityBase {
                 readonly property real at: { act.rev; return act.gates[index] ? act.gates[index].at : 0 }
                 readonly property var p: { act.rev; return Track.pointAt(at) }
                 readonly property real half: act.roadWidth / 2
-                property real shiver: 0
                 x: p[0]
                 y: p[1]
                 rotation: { act.rev; return Track.angleAt(at) }
-                onWarnChanged: if (!warn) shiver = 0
-
-                SequentialAnimation on shiver {
-                    running: gate.warn
-                    loops: Animation.Infinite
-                    NumberAnimation { to: -act.roadWidth * 0.06; duration: 60 }
-                    NumberAnimation { to: act.roadWidth * 0.06; duration: 60 }
-                }
 
                 // the leaves hang from the posts across the path (local y)
                 Repeater {
@@ -611,7 +603,7 @@ ActivityBase {
                         readonly property int side: index === 0 ? -1 : 1
                         width: Math.max(5, act.roadWidth * 0.2)
                         height: gate.half
-                        x: -width / 2 + gate.shiver
+                        x: -width / 2
                         y: side < 0 ? -gate.half : 0
                         radius: width / 3
                         color: Theme.lip(Theme.accent(1))
