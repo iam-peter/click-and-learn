@@ -82,7 +82,7 @@ ActivityBase {
         picture = Rng.pick(fits.length ? fits : ["gem"])
         points = densify(pictures[picture], n)
         labels = makeLabels(param("labels", "numbers"), points.length)
-        ink = Theme.accent(Rng.int(0, 5))
+        ink = Theme.accent(Rng.between(0, 5))
         next = 0
         done = false
         idle.restart()

@@ -3,8 +3,9 @@ import QtQuick
 
 // Small randomness toolbox used to build puzzles.
 QtObject {
-    function int(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)) }
-    function real(lo, hi) { return lo + Math.random() * (hi - lo) }
+    // Not named int/real: Qt 6.10 and older reject those as function names.
+    function between(lo, hi) { return lo + Math.floor(Math.random() * (hi - lo + 1)) }
+    function uniform(lo, hi) { return lo + Math.random() * (hi - lo) }
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)] }
 
     function shuffle(arr) {
@@ -51,8 +52,8 @@ QtObject {
         const ox = (w - cols * cell) / 2, oy = (h - rows * cell) / 2
         const jitter = cell * 0.12
         return sample(cells, Math.min(n, cells.length)).map(k => ({
-            x: ox + (k.c + 0.5) * cell + real(-jitter, jitter),
-            y: oy + (k.r + 0.5) * cell + real(-jitter, jitter)
+            x: ox + (k.c + 0.5) * cell + uniform(-jitter, jitter),
+            y: oy + (k.r + 0.5) * cell + uniform(-jitter, jitter)
         }))
     }
 }

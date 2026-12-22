@@ -17,9 +17,9 @@ ActivityBase {
 
     onRoundStarted: {
         const max = param("max", 5)
-        leftCount = Rng.int(1, max)
+        leftCount = Rng.between(1, max)
         do {
-            rightCount = Rng.int(1, max)
+            rightCount = Rng.between(1, max)
         } while (rightCount === leftCount && !(signs && Math.random() < 0.2))
         ask = mode === "mixed" ? Rng.pick(["more", "fewer"]) : (mode === "fewer" ? "fewer" : "more")
         kind = Rng.pick(Content.shapes)

@@ -27,10 +27,10 @@ ActivityBase {
         running: act.running
         onTriggered: {
             const b = bubble.createObject(field, {
-                size: act.bubbleSize * Rng.real(0.85, 1.15),
-                x: Rng.real(0, field.width - act.bubbleSize),
+                size: act.bubbleSize * Rng.uniform(0.85, 1.15),
+                x: Rng.uniform(0, field.width - act.bubbleSize),
                 y: field.height,
-                tint: Theme.accent(Rng.int(0, 5)),
+                tint: Theme.accent(Rng.between(0, 5)),
                 riseMs: (field.height + act.bubbleSize) / (act.unit * 2.2 * act.speed) * 1000,
                 hoverPops: act.hoverPops
             })

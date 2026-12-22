@@ -97,7 +97,7 @@ progress and runs the celebration. An activity never needs to know about it.
 
 - `Theme`: palette (`accent(i)`, `ink`, `surface`, ...), `font`, `lip(c)`,
   `on(c)` for readable text, `alpha(c, a)`
-- `Rng`: `int`, `pick`, `shuffle`, `sample`, `choices`, `numberChoices`,
+- `Rng`: `between` (whole number, inclusive), `uniform`, `pick`, `shuffle`, `sample`, `choices`, `numberChoices`,
   `scatter` (non-overlapping positions, always exactly n) and `cellFor`
   (the cell size `scatter` used, to size items to fit)
 - `Content`: `chars("A-F")`, `shapes`, `colors` / `colorNames` (paint

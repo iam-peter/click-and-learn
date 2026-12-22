@@ -16,7 +16,7 @@ ActivityBase {
 
     onRoundStarted: {
         cleared = 0
-        pip.color = Theme.accent(Rng.int(0, 5))
+        pip.color = Theme.accent(Rng.between(0, 5))
         pip.mood = Rng.pick(["happy", "wow", "calm"])
         const kinds = Rng.sample(Content.shapes, 4)
         hidden = kinds.map((k, i) => ({ kind: k, color: Theme.accent(i + 2) }))

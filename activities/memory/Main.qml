@@ -49,7 +49,7 @@ ActivityBase {
             })
         } else if (set === "sums") {
             Rng.sample([3, 4, 5, 6, 7, 8, 9, 10, 11, 12], pairs).forEach((n, i) => {
-                const a = Rng.int(1, n - 1)
+                const a = Rng.between(1, n - 1)
                 faces.push({ key: n, text: a + "+" + (n - a), color: Theme.accent(i) })
                 faces.push({ key: n, text: String(n), color: Theme.accent(i) })
             })

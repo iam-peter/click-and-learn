@@ -16,17 +16,17 @@ ActivityBase {
         const max = param("max", 5)
         op = Rng.pick(param("ops", "+").split(""))
         if (op === "+") {
-            answer = Rng.int(2, max)
-            a = Rng.int(1, answer - 1)
+            answer = Rng.between(2, max)
+            a = Rng.between(1, answer - 1)
             b = answer - a
         } else if (op === "-") {
-            a = Rng.int(2, max)
-            b = Rng.int(1, a - 1)
+            a = Rng.between(2, max)
+            b = Rng.between(1, a - 1)
             answer = a - b
         } else {
             const top = Math.max(2, Math.floor(Math.sqrt(max)))
-            a = Rng.int(1, top)
-            b = Rng.int(1, top)
+            a = Rng.between(1, top)
+            b = Rng.between(1, top)
             answer = a * b
         }
         reveal.text = "?"

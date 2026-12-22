@@ -15,9 +15,9 @@ ActivityBase {
     property real cellSize: 100
 
     onRoundStarted: {
-        answer = Rng.int(param("min", 1), param("max", 5))
+        answer = Rng.between(param("min", 1), param("max", 5))
         kind = Rng.pick(Content.shapes)
-        tint = Theme.accent(Rng.int(0, 5))
+        tint = Theme.accent(Rng.between(0, 5))
         tapped = 0
         const cell = Math.min(field.width, field.height) / (answer > 10 ? 4 : answer > 5 ? 3.2 : 2.6)
         cellSize = Rng.cellFor(answer, field.width, field.height, cell)

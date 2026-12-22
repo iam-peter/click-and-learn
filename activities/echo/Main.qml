@@ -18,7 +18,7 @@ ActivityBase {
     onRoundStarted: {
         const t = []
         for (let i = 0; i < param("length", 3); ++i)
-            t.push(Rng.int(0, padCount - 1))
+            t.push(Rng.between(0, padCount - 1))
         tune = t
         play()
     }

@@ -77,9 +77,9 @@ ActivityBase {
             const drop = dropC.createObject(sky, {
                 letter: Rng.pick(act.chars),
                 size: size,
-                x: Rng.real(0, sky.width - size),
+                x: Rng.uniform(0, sky.width - size),
                 y: -size,
-                tint: Theme.accent(Rng.int(0, 5)),
+                tint: Theme.accent(Rng.between(0, 5)),
                 fallMs: (sky.height + size) / (act.unit * 1.6 * act.speed) * 1000
             })
             drop.landed.connect(() => {

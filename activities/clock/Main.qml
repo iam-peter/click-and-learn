@@ -16,7 +16,7 @@ ActivityBase {
     onRoundStarted: {
         const step = param("step", 0)
         const mins = step > 0 ? Array.from({ length: 60 / step }, (_, i) => i * step) : param("minutes", [0])
-        hour = Rng.int(1, 12)
+        hour = Rng.between(1, 12)
         minute = Rng.pick(mins)
         const answer = fmt(hour, minute)
         const tricky = [
@@ -24,7 +24,7 @@ ActivityBase {
             fmt(wrapH(hour - 1), minute),
             fmt(wrapH(Math.round(minute / 5) || 12), (hour % 12) * 5),   // hands swapped
             fmt(hour, Rng.pick(mins.length > 1 ? mins.filter(m => m !== minute) : [30])),
-            fmt(wrapH(hour + Rng.int(2, 5)), minute)
+            fmt(wrapH(hour + Rng.between(2, 5)), minute)
         ].filter((t, i, a) => t !== answer && a.indexOf(t) === i)
         grid.options = Rng.shuffle([answer].concat(Rng.sample(tricky, param("options", 3) - 1)))
         say(minute === 0 ? "What time is it?" : "What time does the clock show?")
