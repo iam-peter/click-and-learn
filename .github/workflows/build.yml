@@ -82,7 +82,8 @@ jobs:
         run: cmake --build build
 
       - name: Install and deploy Qt
-        run: cmake --install build --prefix dist/sprout
+        # Qt's deploy script needs an absolute prefix
+        run: cmake --install build --prefix "${{ github.workspace }}/dist/sprout"
 
       - name: Package
         shell: bash
