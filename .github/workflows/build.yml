@@ -11,7 +11,8 @@ on:
   workflow_dispatch:
 
 env:
-  QT_VERSION: 6.11.1
+  # 6.11 moved Windows packages to a layout aqtinstall can't read yet.
+  QT_VERSION: 6.10.2
   EMSDK_VERSION: 4.0.7   # must match the Qt version's recommended emscripten
   QT_MODULES: qtmultimedia qtspeech
 
@@ -38,7 +39,7 @@ jobs:
             qtdir: msvc2022_64
             package: sprout-windows-x64.zip
           - name: macOS
-            os: macos-14
+            os: macos-latest
             aqt: mac desktop clang_64
             qtdir: macos
             package: sprout-macos.dmg
@@ -62,7 +63,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ninja-build libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
-            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libvulkan-dev libspeechd2
+            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libvulkan-dev libspeechd2 \
+            libpulse-dev libasound2-dev
 
       - name: MSVC environment
         if: runner.os == 'Windows'
@@ -113,8 +115,10 @@ jobs:
       - name: Install Qt (WebAssembly + host tools)
         run: |
           pip install aqtinstall
-          aqt install-qt all_os wasm "$QT_VERSION" wasm_singlethread -m qtmultimedia --autodesktop -O "$RUNNER_TEMP/Qt" \
-            || aqt install-qt all_os wasm "$QT_VERSION" wasm_singlethread --autodesktop -O "$RUNNER_TEMP/Qt"
+          # Qt ships no Multimedia for WebAssembly, so the web build is silent.
+          aqt install-qt all_os wasm "$QT_VERSION" wasm_singlethread --autodesktop -O "$RUNNER_TEMP/Qt"
+          # all_os archives lose the executable bit on the scripts
+          chmod +x "$RUNNER_TEMP/Qt/$QT_VERSION"/*/bin/* "$RUNNER_TEMP/Qt/$QT_VERSION"/*/libexec/* 2>/dev/null || true
           echo "QT_WASM=$RUNNER_TEMP/Qt/$QT_VERSION/wasm_singlethread" >> "$GITHUB_ENV"
           echo "QT_HOST=$RUNNER_TEMP/Qt/$QT_VERSION/gcc_64" >> "$GITHUB_ENV"
 

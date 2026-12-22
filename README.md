@@ -20,8 +20,8 @@ theme layer, so a new art style doesn't touch any activity.
   Applications; the app isn't signed, so the first start needs right-click
   → Open.
 
-The web build has no sound effects or voice yet when the Qt kit lacks
-Multimedia/TextToSpeech for WebAssembly; everything else is the same.
+The web build has no sound effects or voice yet: Qt ships no Multimedia or
+TextToSpeech for WebAssembly. Everything else is the same.
 
 ## Build
 
@@ -49,7 +49,7 @@ Useful flags:
 Qt's libraries next to the program.
 
 For the web, build with the WebAssembly kit and matching emscripten
-(4.0.7 for Qt 6.11), then serve `build-wasm/app` with `web/index.html`:
+(4.0.7 for Qt 6.10 and 6.11), then serve `build-wasm/app` with `web/index.html`:
 
 ```bash
 source ~/emsdk/emsdk_env.sh
@@ -58,7 +58,7 @@ source ~/emsdk/emsdk_env.sh
 cmake --build build-wasm
 ```
 
-CI (`.github/workflows/build.yml`) builds all platforms on every push,
+CI (`.github/workflows/build.yml`) builds all platforms with Qt 6.10 on every push,
 publishes the web build to GitHub Pages from `main`, and attaches the
 desktop packages to a release when a `v*` tag is pushed.
 
