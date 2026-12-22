@@ -1,0 +1,23 @@
+{
+    "id": "tracing",
+    "title": "Trace It",
+    "category": "letters",
+    "order": 52,
+    "accent": "#FF7EB3",
+    "description": "Draw over big letters and words, in print and Schreibschrift.",
+    "instructions": "Hold the mouse button, or put your finger on the screen, and draw over the letter. Stay on the light track. When the whole letter is covered, it lights up! If it gets messy, tap the rubber to start again.",
+    "skills": ["writing letters", "Schreibschrift", "pen control"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "chars": "A-Z", "font": "print", "track": 0.16, "coverage": 0.85 },
+    "levels": [
+        { "rounds": 5, "chars": "LTIHEF", "font": "print", "track": 0.22, "hint": "Draw over the letter" },
+        { "rounds": 6, "chars": "A-Z",    "font": "print", "track": 0.18 },
+        { "rounds": 6, "chars": "a-z",    "font": "print", "track": 0.16 },
+        { "rounds": 6, "chars": "iunmelt", "font": "script", "track": 0.16, "hint": "Now in Schreibschrift" },
+        { "rounds": 8, "chars": "a-z",    "font": "script", "track": 0.14 },
+        { "rounds": 8, "chars": "A-Z",    "font": "script", "track": 0.14, "hint": "Big letters in Schreibschrift" },
+        { "rounds": 6, "words": ["Oma", "Opa", "Ei", "Uhr", "Igel", "Maus", "Hund", "Mama", "Papa"], "font": "script", "track": 0.13,
+          "language": "de_DE", "hint": "Write a whole word in one go" }
+    ]
+}
