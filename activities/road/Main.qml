@@ -34,6 +34,12 @@ ActivityBase {
     property real now: 0              // activity clock (s) for the obstacles
     property real lastX: 0
     property real lastY: 0
+    // Quick in-and-out moves can slip or bump many times a second: keep
+    // the sounds from piling up, and let Pip land before he can be picked
+    // up again.
+    property real lastSoundAt: -10
+    property real restUntil: 0
+    property int sounds: 0            // counted for tests
     // Bumped whenever the path is (re)built, so bindings re-read it.
     property int rev: 0
 
@@ -249,6 +255,8 @@ ActivityBase {
             // pick Pip up where he stands, once the way ahead is open
             if (blocked && !wayOpen())
                 return
+            if (now < restUntil || Math.abs(shown - prog) > roadWidth * 0.3)
+                return
             if (Track.near(x, y, roadWidth * 0.75)) {
                 walking = true
                 blocked = false
@@ -326,7 +334,26 @@ ActivityBase {
         walking = false
         blocked = true
         pip.shake()
-        Sfx.play("click")
+        if (soundFree())
+            Sfx.play("click")
+        restUntil = now + 0.35
+    }
+
+    // A slip or bump sound at most every 0.9 s.
+    function soundFree() {
+        if (now - lastSoundAt < 0.9)
+            return false
+        lastSoundAt = now
+        sounds++
+        return true
+    }
+
+    // miss() without its sound when one just played
+    function stumble() {
+        if (soundFree())
+            miss(pip)
+        else
+            pip.shake()
     }
 
     // Too slow on the lily pads: back to the bank, pads under for a moment.
@@ -338,7 +365,7 @@ ActivityBase {
         obstacleRev++
         walking = false
         blocked = true
-        miss(pip)
+        stumble()
         Track.setPos(Math.max(resumePos, pond.from - roadWidth * 0.6))
         prog = Track.pos()
         updateLimit()
@@ -347,7 +374,8 @@ ActivityBase {
     function slip() {
         walking = false
         blocked = false
-        miss(pip)
+        stumble()
+        restUntil = now + 0.5
         Track.setPos(resumePos)
         prog = resumePos
         // ponds after the checkpoint have to be crossed again
