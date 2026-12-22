@@ -1,0 +1,23 @@
+{
+    "id": "scratch",
+    "title": "Scratch Card",
+    "category": "mouse",
+    "order": 32,
+    "accent": "#FF7EB3",
+    "description": "Rub the silver off a scratch card to see what is hiding.",
+    "instructions": "Hold the mouse button down (or your finger) and rub to scratch the silver off. Only what you rub comes clear! Sometimes you have to guess what is hiding and tap it, or find the star, or find three the same.",
+    "skills": ["mouse control", "steady hand", "looking closely"],
+    "ageMin": 3,
+    "ageMax": 7,
+    "defaults": { "mode": "reveal", "hover": false, "brush": 0.5, "goal": 0.85, "choices": 3, "fields": 6, "match": 3 },
+    "levels": [
+        { "rounds": 3, "mode": "reveal", "hover": true, "brush": 0.75, "goal": 0.8, "hint": "Move the mouse over the card to rub the silver off" },
+        { "rounds": 3, "mode": "reveal", "brush": 0.55, "goal": 0.88, "hint": "Hold the button down and rub" },
+        { "rounds": 3, "mode": "lotto", "fields": 4, "match": 1, "brush": 0.5, "hint": "Find the star!" },
+        { "rounds": 3, "mode": "guess", "choices": 3, "brush": 0.45, "hint": "What is hiding? Tap it when you know" },
+        { "rounds": 3, "mode": "lotto", "fields": 6, "match": 3, "brush": 0.45, "hint": "Find three like this" },
+        { "rounds": 3, "mode": "guess", "choices": 4, "brush": 0.35 },
+        { "rounds": 3, "mode": "lotto", "fields": 9, "match": 3, "brush": 0.4 },
+        { "rounds": 3, "mode": "guess", "choices": 5, "brush": 0.3, "hint": "Scratch as little as you can" }
+    ]
+}

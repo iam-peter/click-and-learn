@@ -1,0 +1,22 @@
+{
+    "id": "peekaboo",
+    "title": "Peekaboo",
+    "category": "mouse",
+    "order": 30,
+    "accent": "#FFB830",
+    "description": "Tap the garden critters before they hide again.",
+    "instructions": "Little critters peek out of their burrows. Tap or click one before it ducks back down! Let the sleepy hedgehog rest: don't tap it.",
+    "skills": ["clicking", "quick reactions", "looking before tapping"],
+    "ageMin": 2,
+    "ageMax": 7,
+    "defaults": { "holes": 6, "upTime": 1.8, "gap": 0.8, "together": 1, "sleepy": 0 },
+    "levels": [
+        { "rounds": 6,  "holes": 3, "upTime": 3.0, "gap": 1.0, "hint": "Tap a critter when it peeks out" },
+        { "rounds": 8,  "holes": 4, "upTime": 2.3, "gap": 0.8 },
+        { "rounds": 10, "holes": 6, "upTime": 1.9, "gap": 0.7, "hint": "More burrows to watch!" },
+        { "rounds": 12, "holes": 6, "upTime": 1.9, "gap": 0.5, "together": 2, "hint": "Two critters at once" },
+        { "rounds": 10, "holes": 6, "upTime": 2.0, "gap": 0.6, "sleepy": 0.3, "hint": "Shh! Don't tap the sleepy hedgehog" },
+        { "rounds": 14, "holes": 8, "upTime": 1.5, "gap": 0.4, "together": 2, "sleepy": 0.25 },
+        { "rounds": 16, "holes": 9, "upTime": 1.15, "gap": 0.3, "together": 3, "sleepy": 0.25, "hint": "Super quick now!" }
+    ]
+}

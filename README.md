@@ -1,7 +1,7 @@
 # Sprout
 
 A Qt 6 / QtQuick framework for learning activities for small kids, plus an
-app that ships eighteen activities: mouse skills, keyboard, letters and words,
+app that ships twenty-three activities: mouse skills, keyboard, letters and words,
 numbers, time, colours, logic and memory.
 
 The framework is deliberately split from the look: activities are small QML
@@ -88,8 +88,10 @@ docs/           how to write an activity
 | --- | --- | --- |
 | `bubbles` | mouse | pop rising bubbles, by hovering first, then clicking |
 | `shapes` | mouse | drag shapes into matching holes |
-| `uncover` | mouse | sweep the pointer to wipe tiles off a hidden picture |
+| `peekaboo` | mouse | tap the critters as they peek out of their burrows; let the sleepy hedgehog be |
+| `scratch` | mouse | rub a scratch card clear; guess what is hiding, find the star, find three alike |
 | `road` | mouse | guide Pip along a winding path without stepping off; wait at gates, hurry over sinking lily pads |
+| `unicorn` | keyboard | jump the unicorn over bushes and fences on the way to the rainbow (Space or tap) |
 | `typing` | keyboard | catch falling letters by pressing their keys, keyboard map shows where |
 | `letters` | letters | find the matching letter: same, upper↔lower, print↔Schreibschrift |
 | `counting` | numbers | count scattered shapes, tap them to count aloud |
@@ -98,11 +100,14 @@ docs/           how to write an activity
 | `tracing` | letters | trace big letters and words with mouse or finger, print and Schreibschrift |
 | `words` | letters | build words from letter tiles, by tapping or typing; copy or read |
 | `dotpath` | numbers | join the dots in order to draw a picture: 1-20, A-Z, twos, tens, backwards |
+| `feed` | numbers | put the right number of treats in the bowl: digits, dots, fingers, sums, take away |
 | `compare` | numbers | which side has more or fewer, then < = > between numbers |
+| `spot` | memory | find the differences between two garden pictures |
 | `echo` | memory | repeat Pip's tune on musical pads |
 | `colors` | world | match colours, read colour words, predict paint mixes |
 | `clock` | world | read an analogue clock: o'clock, half past, quarters, minutes |
 | `patterns` | logic | complete repeating patterns of colours and shapes |
+| `laundry` | logic | sort clothes into baskets by colour, kind or both; pair up socks |
 | `maze` | logic | walk Pip through a generated maze with arrow keys or taps |
 
 Writing a new one takes a manifest and one QML file: see

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M12 58 H88 Q86 86 66 86 H34 Q14 86 12 58 Z" fill="#000000" fill-opacity="0.18" transform="translate(0 4)"/>
+  <path d="M40 40 C32 30 28 20 31 14 C39 16 42 26 40 40 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+  <path d="M40 40 C48 30 52 20 49 14 C41 16 38 26 40 40 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+  <path d="M27 40 Q40 34 53 40 L42 70 Q40 73 38 70 Z" fill="#FFB830"/>
+  <path d="M62 30 A11 11 0 1 1 61.99 30 Z" fill="#FF6B5B"/>
+  <path d="M12 58 H88 Q86 86 66 86 H34 Q14 86 12 58 Z" fill="#FFFFFF"/>
+  <rect x="9" y="54" width="82" height="10" rx="5" fill="#FFFFFF"/>
+  <circle cx="74" cy="74" r="17" fill="#2A2B47"/>
+  <text x="74" y="82" text-anchor="middle" font-family="Andika, Ubuntu, sans-serif" font-weight="bold" font-size="22" fill="#FFFFFF">3</text>
+</svg>

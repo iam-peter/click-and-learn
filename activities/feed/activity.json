@@ -1,0 +1,24 @@
+{
+    "id": "feed",
+    "title": "Feed the Animals",
+    "category": "numbers",
+    "order": 65,
+    "accent": "#34B67A",
+    "description": "Put just the right number of treats in the bowl.",
+    "instructions": "A hungry animal holds up a sign. Drag treats from the pile into its bowl, or tap a treat to move it. Too many? Drag some back out. When it looks right, press Feed!",
+    "skills": ["counting", "number symbols", "adding on", "taking away"],
+    "ageMin": 3,
+    "ageMax": 7,
+    "defaults": { "min": 1, "max": 5, "show": "digit", "dots": false, "start": "none", "spare": 3, "animals": 1 },
+    "levels": [
+        { "rounds": 5, "min": 1, "max": 5,  "show": "digit", "dots": true, "hint": "Give the animal as many treats as the sign says, then press Feed" },
+        { "rounds": 6, "min": 1, "max": 5,  "show": "digit", "hint": "Just the number now" },
+        { "rounds": 6, "min": 3, "max": 10, "show": "digit", "hint": "Up to ten treats!" },
+        { "rounds": 6, "min": 1, "max": 6,  "show": "dots",  "hint": "How many dots on the sign?" },
+        { "rounds": 6, "min": 1, "max": 10, "show": "fingers", "hint": "How many fingers?" },
+        { "rounds": 6, "min": 2, "max": 10, "show": "sum", "dots": true, "hint": "Add the two numbers together" },
+        { "rounds": 6, "min": 4, "max": 10, "show": "digit", "start": "some", "hint": "Some are in the bowl already. Make it the number on the sign!" },
+        { "rounds": 6, "min": 1, "max": 7,  "show": "digit", "start": "extra", "spare": 1, "hint": "Too many! Take some out of the bowl" },
+        { "rounds": 5, "min": 1, "max": 6,  "show": "digit", "animals": 2, "hint": "Two hungry friends, two different numbers" }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "id": "laundry",
+    "title": "Sort the Laundry",
+    "category": "logic",
+    "order": 102,
+    "accent": "#3D9BE9",
+    "description": "Sort the clothes into the right baskets.",
+    "instructions": "Every basket has a picture on it. Drag each piece of clothing into the basket whose picture fits, or tap a piece and then tap the basket. A colour spot means: only that colour. A grey picture means: only that kind of clothes, any colour. If something fits no basket, put it back in the drawer. On the washing line, put the two socks that look the same together.",
+    "skills": ["sorting", "rules", "colours", "drag and drop"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "mode": "color", "baskets": 2, "items": 6, "extra": 0, "drawer": false, "colors": 2, "kinds": 2, "pairs": 3, "patterns": "plain" },
+    "levels": [
+        { "rounds": 3, "mode": "color", "baskets": 2, "items": 4, "hint": "Put each one in the basket with its colour" },
+        { "rounds": 3, "mode": "color", "baskets": 3, "items": 6 },
+        { "rounds": 3, "mode": "kind", "baskets": 2, "items": 6, "hint": "Same clothes together, any colour" },
+        { "rounds": 3, "mode": "kind", "baskets": 3, "items": 8 },
+        { "rounds": 3, "mode": "both", "colors": 2, "kinds": 2, "items": 8, "hint": "Colour and clothes must both fit" },
+        { "rounds": 3, "mode": "kind", "baskets": 2, "items": 5, "extra": 3, "drawer": true, "hint": "Fits no basket? Back in the drawer!" },
+        { "rounds": 3, "mode": "pairs", "pairs": 3, "patterns": "plain", "hint": "Put the two matching socks together" },
+        { "rounds": 3, "mode": "pairs", "pairs": 4, "patterns": "plain,stripes,dots", "hint": "Look closely: same colour, same pattern" },
+        { "rounds": 3, "mode": "both", "colors": 2, "kinds": 2, "items": 7, "extra": 3, "drawer": true, "hint": "Everything at once!" }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "id": "spot",
+    "title": "Spot the Difference",
+    "category": "memory",
+    "order": 88,
+    "accent": "#FF7EB3",
+    "description": "Two garden pictures: find what is different.",
+    "instructions": "The two pictures look the same, but they are not! Tap each thing that is different, in either picture, and it gets a circle in both. Something may be missing, have a new colour, be bigger or smaller, have moved, or face the other way. The circles at the top show how many are left.",
+    "skills": ["attention", "visual discrimination", "concentration"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "diffs": 3, "objects": 8, "kinds": ["missing"], "scale": 1, "subtle": false },
+    "levels": [
+        { "rounds": 3, "diffs": 3, "objects": 7,  "scale": 1.1,  "kinds": ["missing"], "hint": "Three things are missing in one picture. Tap them!" },
+        { "rounds": 3, "diffs": 3, "objects": 10, "scale": 1.0,  "kinds": ["missing", "extra"], "hint": "Something is gone, something is new" },
+        { "rounds": 3, "diffs": 4, "objects": 10, "scale": 1.0,  "kinds": ["colour", "colour", "missing", "extra"], "hint": "Look at the colours too" },
+        { "rounds": 3, "diffs": 4, "objects": 11, "scale": 0.95, "kinds": ["size", "size", "colour", "missing"], "hint": "Some things got bigger or smaller" },
+        { "rounds": 2, "diffs": 5, "objects": 12, "scale": 0.9,  "kinds": ["missing", "extra", "colour", "size", "flip"], "hint": "Five now! Some things turned around" },
+        { "rounds": 2, "diffs": 5, "objects": 13, "scale": 0.8,  "kinds": ["moved", "moved", "colour", "size", "flip", "missing"], "subtle": true, "hint": "Look closely: small things, and some moved a little" },
+        { "rounds": 2, "diffs": 7, "objects": 16, "scale": 0.75, "kinds": ["missing", "extra", "colour", "size", "moved", "flip"], "hint": "A busy garden with seven differences" }
+    ]
+}

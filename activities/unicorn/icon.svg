@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- the jump arc and a bush -->
+  <path d="M10 84 Q36 30 62 84" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/>
+  <circle cx="30" cy="82" r="8" fill="#FFFFFF" fill-opacity="0.5"/>
+  <circle cx="40" cy="80" r="10" fill="#FFFFFF" fill-opacity="0.5"/>
+  <!-- neck and head -->
+  <path d="M50 92 C48 74 52 58 60 46 L76 54 C70 64 68 78 70 92 Z" fill="#FFFFFF"/>
+  <rect x="54" y="30" width="30" height="22" rx="11" fill="#FFFFFF" transform="rotate(16 69 41)"/>
+  <rect x="68" y="38" width="24" height="18" rx="9" fill="#FFFFFF" transform="rotate(16 80 47)"/>
+  <!-- ear and horn -->
+  <ellipse cx="58" cy="26" rx="4.5" ry="7.5" fill="#FFFFFF" transform="rotate(-18 58 26)"/>
+  <path d="M63 29 L72 6 L73 31 Z" fill="#FFD84A"/>
+  <path d="M65 24 L72 22 M67 17 L72 15.5" stroke="#E0A800" stroke-width="2" stroke-linecap="round"/>
+  <!-- eye and blush -->
+  <circle cx="69" cy="38" r="3" fill="#2A2B47"/>
+  <circle cx="70" cy="37" r="1" fill="#FFFFFF"/>
+  <ellipse cx="74" cy="45" rx="4" ry="2.4" fill="#FF7EB3" fill-opacity="0.7"/>
+  <!-- rainbow mane -->
+  <circle cx="58" cy="34" r="7" fill="#FF7EB3"/>
+  <circle cx="53" cy="45" r="7" fill="#FFB830"/>
+  <circle cx="50" cy="57" r="6.5" fill="#3D9BE9"/>
+  <circle cx="48" cy="69" r="6" fill="#34B67A"/>
+  <circle cx="48" cy="81" r="5.5" fill="#FF7EB3"/>
+</svg>

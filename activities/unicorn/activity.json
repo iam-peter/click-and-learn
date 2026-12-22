@@ -1,0 +1,30 @@
+{
+    "id": "unicorn",
+    "title": "Unicorn Dash",
+    "category": "keyboard",
+    "order": 45,
+    "accent": "#9B6BF2",
+    "description": "Gallop through the meadow and jump over everything in the way.",
+    "instructions": "Sparkle the unicorn runs to the rainbow all by herself. Press Space (or the Up arrow), or tap anywhere, to make her jump over bushes, puddles, logs and fences. Bumping into something only slows her down for a moment. Catch the stars if you can! Later, branches hang down from the trees: don't jump there, just run underneath.",
+    "skills": ["reaction", "timing", "space bar"],
+    "ageMin": 3,
+    "ageMax": 8,
+    "defaults": { "rounds": 2, "speed": 4.5, "length": 100, "kinds": ["bush"], "gapMin": 11, "gapMax": 15,
+                  "pairs": 0, "pairGap": 7, "branches": 0, "stars": 0.5 },
+    "levels": [
+        { "speed": 3.4, "length": 70,  "kinds": ["bush"], "gapMin": 14, "gapMax": 18,
+          "hint": "Press Space or tap to jump over the bushes" },
+        { "speed": 4.0, "length": 90,  "kinds": ["bush", "puddle"], "gapMin": 11, "gapMax": 15 },
+        { "speed": 4.6, "length": 100, "kinds": ["bush", "puddle", "log"], "gapMin": 8, "gapMax": 17,
+          "hint": "Watch out: they come at different times" },
+        { "speed": 4.2, "length": 100, "kinds": ["bush", "log", "fence", "fence"], "gapMin": 10, "gapMax": 15,
+          "hint": "Fences are tall: jump just before them" },
+        { "speed": 4.8, "length": 110, "kinds": ["bush", "log"], "gapMin": 11, "gapMax": 16, "pairs": 0.6, "pairGap": 7.2,
+          "hint": "Two in a row: jump, land, jump again!" },
+        { "speed": 5.4, "length": 120, "kinds": ["bush", "puddle", "log", "fence"], "gapMin": 8, "gapMax": 15, "pairs": 0.3 },
+        { "speed": 4.8, "length": 110, "kinds": ["bush", "log", "puddle"], "gapMin": 9, "gapMax": 15, "branches": 0.35,
+          "hint": "Branches! Don't jump, run underneath" },
+        { "speed": 5.8, "length": 140, "kinds": ["bush", "puddle", "log", "fence"], "gapMin": 8, "gapMax": 15,
+          "pairs": 0.3, "pairGap": 7.6, "branches": 0.25, "hint": "The big rainbow run!" }
+    ]
+}
