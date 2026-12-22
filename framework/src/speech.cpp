@@ -1,6 +1,7 @@
 #include "speech.h"
 
 #ifdef SPROUT_HAVE_TTS
+#include <QLocale>
 #include <QTextToSpeech>
 #endif
 
@@ -31,16 +32,21 @@ bool Speech::available() const
 #endif
 }
 
-void Speech::say(const QString &text)
+void Speech::say(const QString &text, const QString &locale)
 {
 #ifdef SPROUT_HAVE_TTS
     ensureEngine();
     if (m_tts->state() == QTextToSpeech::Error)
         return;
     m_tts->stop();
+    if (locale != m_locale) {
+        m_locale = locale;
+        m_tts->setLocale(locale.isEmpty() ? QLocale::system() : QLocale(locale));
+    }
     m_tts->say(text);
 #else
     Q_UNUSED(text);
+    Q_UNUSED(locale);
 #endif
 }
 

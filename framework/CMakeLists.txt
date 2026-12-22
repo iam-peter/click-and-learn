@@ -53,6 +53,7 @@ qt_add_qml_module(SproutFramework
         sounds/note5.wav
         fonts/Andika-Regular.ttf
         fonts/Andika-Bold.ttf
+        fonts/PlaywriteDESAS.ttf
 )
 
 target_include_directories(SproutFramework PUBLIC src)

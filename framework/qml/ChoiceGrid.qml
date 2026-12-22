@@ -26,6 +26,8 @@ Item {
     readonly property real spacing: tileSize * gap
     readonly property int rows: Math.ceil(options.length / Math.max(1, columns))
     property var colorFor: function(v, i) { return Theme.surface }
+    // "print" or "script" (see Theme.fontNamed)
+    property string fontName: "print"
     // Optional picture for a tile instead of text. Its root gets `value`
     // (the option) and `tile` set, and fills the tile with a margin.
     property Component face: null
@@ -82,7 +84,8 @@ Item {
                 width: grid.tileSize
                 height: grid.tileSize
                 text: grid.face ? "" : grid.label(modelData)
-                fontSize: grid.tileSize * (text.length > 2 ? 0.32 : 0.48)
+                fontSize: grid.tileSize * (text.length > 2 ? 0.32 : 0.48) * Theme.fontScale(grid.fontName)
+                fontFamily: Theme.fontNamed(grid.fontName)
                 color: grid.colorFor(modelData, index)
                 clickSound: false
                 scale: 0

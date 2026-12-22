@@ -19,7 +19,8 @@ public:
 
     bool available() const;
 
-    Q_INVOKABLE void say(const QString &text);
+    // `locale` like "de_DE"; empty keeps the system language.
+    Q_INVOKABLE void say(const QString &text, const QString &locale = {});
     Q_INVOKABLE void stop();
 
 signals:
@@ -29,4 +30,5 @@ private:
     void ensureEngine();
 
     QTextToSpeech *m_tts = nullptr;
+    QString m_locale;
 };

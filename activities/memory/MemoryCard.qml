@@ -84,9 +84,9 @@ Item {
             anchors.centerIn: parent
             text: card.face.text || ""
             color: card.face.color || Theme.ink
-            font.family: Theme.font
-            font.pixelSize: card.width * ((card.face.text || "").length > 2 ? 0.3 : 0.5)
-            font.bold: true
+            font.family: Theme.fontNamed(card.face.font || "print")
+            font.pixelSize: card.width * ((card.face.text || "").length > 2 ? 0.3 : 0.5) * Theme.fontScale(card.face.font || "print")
+            font.bold: !card.face.font
         }
         Dots {
             visible: !!card.face.dots

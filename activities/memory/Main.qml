@@ -5,6 +5,7 @@ import Sprout
 //   shapes  - two identical shapes        numbers - two identical numerals
 //   count   - a numeral and its dots      case    - "A" and "a"
 //   sums    - "2+3" and "5"
+//   script  - "g" and "g" in Schreibschrift    scriptCase - "A" and "a", both joined-up
 ActivityBase {
     id: act
 
@@ -32,6 +33,19 @@ ActivityBase {
             Rng.sample(Content.chars("A-Z"), pairs).forEach((c, i) => {
                 faces.push({ key: c, text: c, color: Theme.accent(i) })
                 faces.push({ key: c, text: c.toLowerCase(), color: Theme.accent(i) })
+            })
+        } else if (set === "script") {
+            // the same letter, once in print and once joined-up
+            Rng.sample(Content.chars("a-z"), pairs).forEach((c, i) => {
+                const upper = Math.random() < 0.3
+                const ch = upper ? c.toUpperCase() : c
+                faces.push({ key: ch, text: ch, color: Theme.accent(i) })
+                faces.push({ key: ch, text: ch, font: "script", color: Theme.accent(i) })
+            })
+        } else if (set === "scriptCase") {
+            Rng.sample(Content.chars("A-Z"), pairs).forEach((c, i) => {
+                faces.push({ key: c, text: c, font: "script", color: Theme.accent(i) })
+                faces.push({ key: c, text: c.toLowerCase(), font: "script", color: Theme.accent(i) })
             })
         } else if (set === "sums") {
             Rng.sample([3, 4, 5, 6, 7, 8, 9, 10, 11, 12], pairs).forEach((n, i) => {

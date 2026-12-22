@@ -46,6 +46,15 @@ QtObject {
     readonly property FontLoader _regular: FontLoader { source: "../fonts/Andika-Regular.ttf" }
     readonly property FontLoader _bold: FontLoader { source: "../fonts/Andika-Bold.ttf" }
     readonly property string font: _regular.status === FontLoader.Ready ? _regular.name : "Ubuntu"
+    // School cursive: Playwrite DE SAS (TypeTogether, OFL), the German
+    // Schulausgangsschrift. Swap the file for another Playwrite DE variant
+    // (VA, LA, Grund) to match what a school teaches.
+    readonly property FontLoader _script: FontLoader { source: "../fonts/PlaywriteDESAS.ttf" }
+    readonly property string script: _script.status === FontLoader.Ready ? _script.name : font
+    // "print" -> font, "script" -> script, so level data can pick a font.
+    function fontNamed(name) { return name === "script" ? script : font }
+    // Cursive runs wide and tall: scale it down to sit like print.
+    function fontScale(name) { return name === "script" ? 0.72 : 1.0 }
 
     // Window-relative scale, written by the app window; 1.0 at 1280x800.
     property real scale: 1.0

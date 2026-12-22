@@ -11,6 +11,7 @@ Item {
     property string text: ""
     property string icon: ""
     property real fontSize: Math.min(height, width) * 0.45
+    property string fontFamily: Theme.font
     property real radius: Math.min(height, width) * 0.26
     property real depth: Math.max(3, Math.min(height, width) * 0.08)
     property bool clickSound: true
@@ -52,9 +53,9 @@ Item {
             visible: btn.text !== ""
             text: btn.text
             color: btn.textColor
-            font.family: Theme.font
+            font.family: btn.fontFamily
             font.pixelSize: Math.max(8, btn.fontSize)
-            font.bold: true
+            font.bold: btn.fontFamily === Theme.font
         }
         Icon {
             anchors.centerIn: parent

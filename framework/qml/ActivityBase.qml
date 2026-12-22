@@ -117,9 +117,10 @@ FocusScope {
             item.shake()
     }
 
+    // Speaks in the level's (or manifest's) "language", e.g. "de_DE".
     function say(text) {
         if (Prefs.voice)
-            Speech.say(text)
+            Speech.say(text, param("language", manifest.language || ""))
     }
 
     function _burst(item, count) {

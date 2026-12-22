@@ -80,4 +80,11 @@ so it scales from small windows to tablets.
 The typeface is [Andika](https://software.sil.org/andika/) by SIL, made for
 children learning to read: the a and g are drawn the way kids write them,
 and I, l and 1 are easy to tell apart. It is bundled in `framework/fonts`
-under the SIL Open Font License (`framework/fonts/OFL.txt`).
+under the SIL Open Font License (`framework/fonts/OFL-Andika.txt`).
+
+For joined-up handwriting the theme also has `Theme.script`:
+[Playwrite DE SAS](https://fonts.google.com/specimen/Playwrite+DE+SAS),
+the German Schulausgangsschrift, by TypeTogether (OFL). Schools in other
+states teach VA, LA or Grundschrift; Playwrite has a German font for each,
+so matching a school is a matter of swapping `framework/fonts/PlaywriteDESAS.ttf`.
+Activities pick it per level with `"font": "script"`-style level data.

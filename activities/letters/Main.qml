@@ -13,6 +13,8 @@ ActivityBase {
     readonly property bool listening: mode === "listen" && Prefs.voice && Speech.available
     property string prompt: ""
     property string answer: ""
+    readonly property string promptFont: param("promptFont", "print")
+    readonly property string optionFont: param("optionFont", "print")
 
     onRoundStarted: {
         const pool = Content.chars(param("pool", "A-Z"))
@@ -64,7 +66,8 @@ ActivityBase {
         clickSound: false
         text: act.listening ? "" : act.prompt
         icon: act.listening ? "speaker" : ""
-        fontSize: width * 0.62
+        fontSize: width * 0.62 * Theme.fontScale(act.promptFont)
+        fontFamily: Theme.fontNamed(act.promptFont)
         onClicked: act.sayPrompt()
     }
 
@@ -77,6 +80,7 @@ ActivityBase {
         anchors.horizontalCenter: parent.horizontalCenter
         width: parent.width * 0.9
         maxTileSize: act.height * 0.3
+        fontName: act.optionFont
         onChosen: (value, tile) => act.choose(value, tile)
     }
 }

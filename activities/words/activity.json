@@ -5,16 +5,190 @@
     "order": 55,
     "accent": "#3D9BE9",
     "description": "Build words letter by letter, by tapping or typing.",
-    "instructions": "Build the word from left to right. Tap the letters below in the right order, or type them on the keyboard. The glowing box shows which letter comes next.",
-    "skills": ["spelling", "letter order", "typing words"],
+    "instructions": "Build the word from left to right. Tap the letters below in the right order, or type them on the keyboard. The glowing box shows which letter comes next. In the Schreibschrift levels the word is written joined-up at the top: read it, then build it.",
+    "skills": [
+        "spelling",
+        "letter order",
+        "typing words",
+        "reading Schreibschrift"
+    ],
     "ageMin": 4,
     "ageMax": 9,
-    "defaults": { "mode": "copy", "extra": 0, "words": ["cat", "dog", "sun"] },
+    "defaults": {
+        "mode": "copy",
+        "extra": 0,
+        "words": [
+            "cat",
+            "dog",
+            "sun"
+        ]
+    },
     "levels": [
-        { "rounds": 5, "mode": "copy", "extra": 0, "words": ["cat", "dog", "sun", "hat", "bus", "cup", "pig", "fox", "bed", "hen", "box", "egg"], "hint": "Copy the word" },
-        { "rounds": 6, "mode": "copy", "extra": 2, "words": ["cat", "dog", "sun", "hat", "bus", "cup", "pig", "fox", "bed", "hen", "box", "egg"] },
-        { "rounds": 6, "mode": "copy", "extra": 2, "words": ["frog", "fish", "duck", "milk", "ball", "tree", "star", "cake", "moon", "bird", "lamp", "sock"] },
-        { "rounds": 6, "mode": "copy", "extra": 3, "words": ["apple", "house", "horse", "sheep", "tiger", "zebra", "pizza", "train", "plant", "smile"] },
-        { "rounds": 6, "mode": "listen", "extra": 2, "words": ["cat", "dog", "sun", "fish", "duck", "frog", "milk", "star", "moon", "cake"], "hint": "Listen, then build the word" }
+        {
+            "rounds": 5,
+            "mode": "copy",
+            "extra": 0,
+            "words": [
+                "cat",
+                "dog",
+                "sun",
+                "hat",
+                "bus",
+                "cup",
+                "pig",
+                "fox",
+                "bed",
+                "hen",
+                "box",
+                "egg"
+            ],
+            "hint": "Copy the word"
+        },
+        {
+            "rounds": 6,
+            "mode": "copy",
+            "extra": 2,
+            "words": [
+                "cat",
+                "dog",
+                "sun",
+                "hat",
+                "bus",
+                "cup",
+                "pig",
+                "fox",
+                "bed",
+                "hen",
+                "box",
+                "egg"
+            ]
+        },
+        {
+            "rounds": 6,
+            "mode": "copy",
+            "extra": 2,
+            "words": [
+                "frog",
+                "fish",
+                "duck",
+                "milk",
+                "ball",
+                "tree",
+                "star",
+                "cake",
+                "moon",
+                "bird",
+                "lamp",
+                "sock"
+            ]
+        },
+        {
+            "rounds": 6,
+            "mode": "copy",
+            "extra": 3,
+            "words": [
+                "apple",
+                "house",
+                "horse",
+                "sheep",
+                "tiger",
+                "zebra",
+                "pizza",
+                "train",
+                "plant",
+                "smile"
+            ]
+        },
+        {
+            "rounds": 6,
+            "mode": "listen",
+            "extra": 2,
+            "words": [
+                "cat",
+                "dog",
+                "sun",
+                "fish",
+                "duck",
+                "frog",
+                "milk",
+                "star",
+                "moon",
+                "cake"
+            ],
+            "hint": "Listen, then build the word"
+        },
+        {
+            "rounds": 6,
+            "mode": "read",
+            "model": "script",
+            "extra": 1,
+            "language": "de_DE",
+            "words": [
+                "Oma",
+                "Opa",
+                "Hund",
+                "Haus",
+                "Ball",
+                "Mama",
+                "Papa",
+                "Igel",
+                "Maus",
+                "Baum",
+                "Auto",
+                "Hase",
+                "Kuh",
+                "Ente",
+                "Rose"
+            ],
+            "hint": "Read the Schreibschrift word and build it"
+        },
+        {
+            "rounds": 6,
+            "mode": "copy",
+            "model": "script",
+            "slotFont": "script",
+            "tileFont": "script",
+            "extra": 2,
+            "language": "de_DE",
+            "words": [
+                "Oma",
+                "Opa",
+                "Hund",
+                "Haus",
+                "Ball",
+                "Mama",
+                "Papa",
+                "Igel",
+                "Maus",
+                "Baum",
+                "Auto",
+                "Hase",
+                "Kuh",
+                "Ente",
+                "Rose"
+            ],
+            "hint": "Build the word in Schreibschrift"
+        },
+        {
+            "rounds": 6,
+            "mode": "read",
+            "model": "script",
+            "slotFont": "script",
+            "tileFont": "script",
+            "extra": 3,
+            "language": "de_DE",
+            "words": [
+                "Sonne",
+                "Apfel",
+                "Blume",
+                "Katze",
+                "Wolke",
+                "Tiger",
+                "Nase",
+                "Regen",
+                "Schaf",
+                "Fisch"
+            ]
+        }
     ]
 }
