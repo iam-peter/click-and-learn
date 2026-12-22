@@ -89,7 +89,7 @@ docs/           how to write an activity
 | `bubbles` | mouse | pop rising bubbles, by hovering first, then clicking |
 | `shapes` | mouse | drag shapes into matching holes |
 | `uncover` | mouse | sweep the pointer to wipe tiles off a hidden picture |
-| `road` | mouse | guide Pip along a winding path without stepping off it; later holding the button |
+| `road` | mouse | guide Pip along a winding path without stepping off; wait at gates, hurry over sinking lily pads |
 | `typing` | keyboard | catch falling letters by pressing their keys, keyboard map shows where |
 | `letters` | letters | find the matching letter: same, upper↔lower, print↔Schreibschrift |
 | `counting` | numbers | count scattered shapes, tap them to count aloud |

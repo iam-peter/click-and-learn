@@ -62,7 +62,7 @@ function generate(shape, count, rand, w, h, road) {
 // Turn a normalised path into evenly spaced pixel points. Pip's progress
 // survives a rebuild at a new size (kept as a fraction of the length).
 function build(norm, w, h, half) {
-    const fraction = t && t.norm === norm && total() > 0 ? t.len[t.idx] / total() : 0
+    const fraction = t && t.norm === norm && total() > 0 ? t.pos / total() : 0
     // keep the whole width of the path (and its lip) inside the board
     const inset = half * 1.25
     const raw = norm.map(p => [inset + p[0] * (w - 2 * inset), inset + p[1] * (h - 2 * inset)])
@@ -87,9 +87,8 @@ function build(norm, w, h, half) {
     const last = raw[raw.length - 1]
     len.push(len[len.length - 1] + Math.hypot(last[0] - pts[pts.length - 1][0], last[1] - pts[pts.length - 1][1]))
     pts.push(last)
-    t = { pts, len, half, idx: 0, norm }
-    if (fraction > 0)
-        t.idx = indexAt(fraction)
+    t = { pts, len, half, pos: 0, limit: Infinity, norm }
+    t.pos = total() * fraction
 }
 
 // Re-fit the current path to a new board size.
@@ -99,59 +98,91 @@ function resize(w, h, half) {
 }
 
 function count() { return t ? t.pts.length : 0 }
-function point(i) { return t ? t.pts[Math.max(0, Math.min(t.pts.length - 1, i))] : [0, 0] }
 function points() { return t ? t.pts : [] }
-function index() { return t ? t.idx : 0 }
-function setIndex(i) { if (t) t.idx = i }
-function lengthAt(i) { return t ? t.len[i] : 0 }
 function total() { return t ? t.len[t.len.length - 1] : 0 }
-// index of the point at a fraction of the path's length
-function indexAt(fraction) {
+
+// Progress is a distance along the path (pixels), not a point index, so
+// Pip glides instead of hopping from point to point.
+function pos() { return t ? t.pos : 0 }
+function setPos(s) { if (t) t.pos = Math.max(0, Math.min(total(), s)) }
+// Obstacles cap how far Pip may get; Infinity when the way is clear.
+function setLimit(s) { if (t) t.limit = s }
+
+// index of the last point at or before distance s
+function indexOf(s) {
     if (!t) return 0
-    const target = total() * fraction
-    let i = 0
-    while (i < t.len.length - 1 && t.len[i] < target) ++i
-    return i
+    let lo = 0, hi = t.len.length - 1
+    while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1
+        if (t.len[mid] <= s) lo = mid
+        else hi = mid - 1
+    }
+    return lo
 }
 
-function segDist(px, py, a, b) {
-    const dx = b[0] - a[0], dy = b[1] - a[1]
-    const l2 = dx * dx + dy * dy
-    let k = l2 > 0 ? ((px - a[0]) * dx + (py - a[1]) * dy) / l2 : 0
-    k = Math.max(0, Math.min(1, k))
-    return Math.hypot(px - (a[0] + dx * k), py - (a[1] + dy * k))
+// the point at distance s, between path points
+function pointAt(s) {
+    if (!t) return [0, 0]
+    s = Math.max(0, Math.min(total(), s))
+    const i = Math.min(indexOf(s), t.pts.length - 2)
+    const seg = t.len[i + 1] - t.len[i]
+    const k = seg > 0 ? (s - t.len[i]) / seg : 0
+    const a = t.pts[i], b = t.pts[i + 1]
+    return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]
 }
 
-// Is (x, y) on the path near point i? Used to start and resume.
-function near(x, y, i, radius) {
-    const p = point(i)
+// direction of the path at distance s, in degrees
+function angleAt(s) {
+    if (!t) return 0
+    const i = Math.min(indexOf(s), t.pts.length - 2)
+    const a = t.pts[Math.max(0, i - 1)], b = t.pts[Math.min(t.pts.length - 1, i + 2)]
+    return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI
+}
+
+// Is (x, y) within radius of Pip? Used to pick him up.
+function near(x, y, radius) {
+    const p = pointAt(t ? t.pos : 0)
     return Math.hypot(x - p[0], y - p[1]) <= radius
 }
 
 // One pen sample while walking. Only the stretch just behind and a little
 // ahead of Pip counts, so cutting across a bend is "off", not progress.
-// Returns "ok", "off" or "done".
-function step(x, y, tolerance) {
-    const from = Math.max(0, t.idx - 3)
-    const reach = t.len[t.idx] + t.half * 2.5
-    let to = t.idx
+// `ahead` (path widths, default 1.25) is how far ahead a sample may land.
+// Returns "ok", "off", "blocked" or "done".
+function step(x, y, tolerance, ahead) {
+    const at = indexOf(t.pos)
+    const from = Math.max(0, at - 3)
+    const reach = t.pos + t.half * 2 * (ahead || 1.25)
+    let to = at + 1
     while (to < t.pts.length - 1 && t.len[to] < reach) ++to
-    let best = Infinity, bestI = t.idx
+    to = Math.min(to, t.pts.length - 1)
+    let best = Infinity, bestS = t.pos
     for (let i = from; i < to; ++i) {
-        const d = segDist(x, y, t.pts[i], t.pts[i + 1])
+        const a = t.pts[i], b = t.pts[i + 1]
+        const dx = b[0] - a[0], dy = b[1] - a[1]
+        const l2 = dx * dx + dy * dy
+        const k = l2 > 0 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0
+        const d = Math.hypot(x - (a[0] + dx * k), y - (a[1] + dy * k))
         if (d < best) {
             best = d
-            bestI = i + 1
+            bestS = t.len[i] + (t.len[i + 1] - t.len[i]) * k
         }
     }
-    if (from === to)
-        best = Math.hypot(x - t.pts[to][0], y - t.pts[to][1])
     if (best > t.half * tolerance)
         return "off"
-    // progress only by the closer end of the nearest segment
-    const a = t.pts[bestI - 1] || t.pts[bestI], b = t.pts[bestI]
-    const i = Math.hypot(x - a[0], y - a[1]) < Math.hypot(x - b[0], y - b[1]) ? bestI - 1 : bestI
-    if (i > t.idx)
-        t.idx = i
-    return t.idx >= t.pts.length - 1 ? "done" : "ok"
+    // never more than the search window ahead, so a jump can't count
+    const next = Math.min(bestS, reach)
+    if (next > t.limit && t.pos <= t.limit) {
+        t.pos = Math.max(t.pos, t.limit)
+        return "blocked"
+    }
+    if (next > t.pos)
+        t.pos = next
+    // close enough to the star counts: the pen rarely lands on the very
+    // last pixel of the path
+    if (t.pos >= total() - t.half * 0.5) {
+        t.pos = total()
+        return "done"
+    }
+    return "ok"
 }
