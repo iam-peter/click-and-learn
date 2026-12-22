@@ -122,17 +122,25 @@ ActivityBase {
                 const track = size * act.param("track", 0.16)
                 const draw = (mode, color) => {
                     ctx.font = fontSpec
-                    ctx.textAlign = "center"
-                    ctx.textBaseline = "middle"
                     ctx.fillStyle = color
                     ctx.strokeStyle = color
                     ctx.lineJoin = "round"
                     ctx.lineCap = "round"
+                    // Variable fonts keep overlapping contours (inside
+                    // letters and where joined-up letters connect).
+                    // fillText fills even-odd, which punches holes where
+                    // they overlap, so build a path and fill it winding.
+                    // text() ignores textAlign/textBaseline: x is the left
+                    // edge and y the baseline, so centre by hand.
+                    const tw = ctx.measureText(act.text).width
+                    ctx.beginPath()
+                    ctx.text(act.text, (w - tw) / 2, h * 0.5 + size * 0.24)
+                    ctx.fillRule = Qt.WindingFill
                     if (mode !== "glyph") {
-                        ctx.lineWidth = mode === "track" ? track : size * 0.03
-                        ctx.strokeText(act.text, w / 2, h * 0.5)
+                        ctx.lineWidth = track
+                        ctx.stroke()
                     }
-                    ctx.fillText(act.text, w / 2, h * 0.5)
+                    ctx.fill()
                 }
 
                 // masks: only on a new round or a resize
@@ -180,13 +188,15 @@ ActivityBase {
                     act.clearInk()
                 }
 
-                // what the child sees
+                // What the child sees. Only opaque colours: the font's
+                // contours overlap (inside letters and where joined-up
+                // letters connect), and a see-through colour would paint
+                // those overlaps twice as dark seams. Stroking the outline
+                // would draw the hidden contour edges, so fill instead.
                 ctx.clearRect(0, 0, w, h)
-                draw("track", act.done ? Theme.alpha(act.accent, 0.25) : Theme.line)
-                if (act.done)
-                    draw("outline", act.accent)
-                else
-                    draw("glyph", Theme.alpha(Theme.inkSoft, 0.4))
+                const trackColor = act.done ? Qt.tint(Theme.surface, Theme.alpha(act.accent, 0.25)) : Theme.line
+                draw("track", trackColor)
+                draw("glyph", act.done ? act.accent : Qt.tint(trackColor, Theme.alpha(Theme.inkSoft, 0.4)))
             }
         }
 
