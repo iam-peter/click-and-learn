@@ -25,10 +25,23 @@ Item {
     opacity: shown ? 1 : 0
     Behavior on opacity { NumberAnimation { duration: Theme.fast } }
 
+    // Modal: keys go to the panel, not the game behind it.
+    onShownChanged: if (shown) forceActiveFocus()
+    Keys.onEscapePressed: if (dismissable) close()
+    Keys.onPressed: (event) => event.accepted = true
+
     Rectangle {
         anchors.fill: parent
         color: Theme.dark ? "#B0000000" : "#702A2B47"
-        TapHandler { onTapped: if (panel.dismissable) panel.close() }
+        // A MouseArea, not a TapHandler: handlers only watch, so the click
+        // also reached whatever lay underneath. This one swallows presses,
+        // hover and the wheel.
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            onWheel: (wheel) => wheel.accepted = true
+            onClicked: if (panel.dismissable) panel.close()
+        }
     }
 
     Item {
@@ -49,7 +62,7 @@ Item {
             anchors.bottomMargin: Theme.px(8)
             radius: Theme.px(36)
             color: Theme.surface
-            TapHandler {}  // swallow taps so they don't close the panel
+            MouseArea { anchors.fill: parent }  // taps on the card don't close it
         }
         Item {
             id: content

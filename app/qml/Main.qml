@@ -82,6 +82,7 @@ Window {
     SettingsPanel {
         id: settings
         anchors.fill: parent
+        onClosed: (win.current && page.activity ? page.activity : home).forceActiveFocus()
     }
 
     Shortcut {

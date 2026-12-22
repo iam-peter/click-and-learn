@@ -68,6 +68,9 @@ Item {
 
     TapHandler {
         id: tap
+        // Claim the press: the default policy only watches it, so the
+        // same click also reached whatever lay underneath the button.
+        gesturePolicy: TapHandler.ReleaseWithinBounds
         onTapped: {
             if (btn.clickSound)
                 Sfx.play("click")

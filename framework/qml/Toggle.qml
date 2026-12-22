@@ -53,6 +53,7 @@ Item {
     }
 
     TapHandler {
+        gesturePolicy: TapHandler.ReleaseWithinBounds  // claim the press, like ChunkyButton
         onTapped: {
             Sfx.play("click")
             toggle.toggled(!toggle.checked)

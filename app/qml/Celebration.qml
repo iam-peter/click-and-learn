@@ -32,10 +32,18 @@ Item {
     opacity: shown ? 1 : 0
     Behavior on opacity { NumberAnimation { duration: Theme.medium } }
 
+    // Swallow input so nothing behind the celebration reacts.
+    onShownChanged: if (shown) forceActiveFocus()
+    Keys.onPressed: (event) => event.accepted = true
+
     Rectangle {
         anchors.fill: parent
         color: Theme.alpha(Theme.bg, 0.82)
-        TapHandler {}
+        MouseArea {
+            anchors.fill: parent
+            hoverEnabled: true
+            onWheel: (wheel) => wheel.accepted = true
+        }
     }
 
     Confetti {
