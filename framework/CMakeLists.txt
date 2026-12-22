@@ -58,7 +58,7 @@ qt_add_qml_module(SproutFramework
 
 target_include_directories(SproutFramework PUBLIC src)
 target_link_libraries(SproutFramework PUBLIC
-    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickShapes)
+    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick)
 
 if(TARGET Qt6::Multimedia)
     target_link_libraries(SproutFramework PUBLIC Qt6::Multimedia)

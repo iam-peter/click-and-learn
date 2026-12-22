@@ -25,7 +25,7 @@ TextToSpeech for WebAssembly. Everything else is the same.
 
 ## Build
 
-Needs Qt 6.8 or newer with Quick, QuickShapes and Svg. Multimedia (sound
+Needs Qt 6.8 or newer with Quick and Svg (Quick Shapes ships with Quick). Multimedia (sound
 effects) and TextToSpeech (spoken prompts) are optional; without them the
 app runs silently and hides the matching settings (`Features` singleton).
 

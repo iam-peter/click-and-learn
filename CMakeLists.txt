@@ -5,7 +5,7 @@ project(Sprout VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick QuickShapes Svg)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick Svg)
 # Optional: sound effects and spoken prompts.
 find_package(Qt6 6.8 QUIET COMPONENTS Multimedia TextToSpeech)
 
