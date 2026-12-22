@@ -21,6 +21,16 @@ Item {
         }
     }
 
+    // The first play() in the app opens the audio output, which blocks for
+    // ~200 ms: a visible hitch in the middle of a game. Do it silently at
+    // start-up instead.
+    SoundEffect {
+        id: warmUp
+        source: Qt.resolvedUrl("../sounds/" + Sfx.names[0] + ".wav")
+        volume: 0
+        onStatusChanged: if (status === SoundEffect.Ready) play()
+    }
+
     function play(name) {
         const i = Sfx.names.indexOf(name)
         const v = (_next[name] || 0) % voices

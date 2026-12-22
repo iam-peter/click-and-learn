@@ -45,6 +45,10 @@ Window {
     }
 
     Component.onCompleted: {
+        // Create the sound singleton now: it opens the audio output, which
+        // blocks for a moment, and that belongs at start-up rather than on
+        // the first sound in a game.
+        Sfx.warmUp()
         if (launch.theme)
             Theme.name = launch.theme
         if (launch.activity)

@@ -17,6 +17,9 @@ Item {
         source: "SoundBank.qml"
     }
 
+    // Called once at start-up so the first real sound doesn't hitch.
+    function warmUp() {}
+
     function play(name) {
         if (!Prefs.sound || !bank.item)
             return
