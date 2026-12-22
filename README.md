@@ -58,9 +58,11 @@ source ~/emsdk/emsdk_env.sh
 cmake --build build-wasm
 ```
 
-CI (`.github/workflows/build.yml`) builds all platforms with Qt 6.10 on every push,
-publishes the web build to GitHub Pages from `main`, and attaches the
-desktop packages to a release when a `v*` tag is pushed.
+CI (`.github/workflows/build.yml`) builds everything on every push: the
+desktop packages with Qt 6.10, the web build with 6.11 (6.10's freezes
+animations in Firefox). It publishes the web build to GitHub Pages from
+`main` and attaches the desktop packages to a release when a `v*` tag is
+pushed.
 
 While working on activities, run with `--activities activities` so QML edits
 are picked up on restart without recompiling.
