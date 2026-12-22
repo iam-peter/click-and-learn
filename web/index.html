@@ -70,9 +70,40 @@
     let fake = 8;
     const tick = setInterval(() => { fake += (92 - fake) * 0.06; progress.style.width = fake + '%'; }, 200);
 
+    // Deep links: ?activity=maze&level=2&theme=dusk open straight into a
+    // game. Only these keys pass through, as the app's own flags.
+    function appArguments() {
+      const q = new URLSearchParams(location.search), args = [];
+      for (const key of ['activity', 'level', 'theme']) {
+        const v = q.get(key);
+        if (v && /^[a-z0-9_-]{1,32}$/i.test(v)) args.push('--' + key, v);
+      }
+      return args;
+    }
+
+    // Qt reads the keyboard through a hidden helper element in its shadow
+    // DOM, but never focuses it here, so keys went to <body> and the games
+    // ignored the keyboard. Hand focus to it after load and after every
+    // press on the app.
+    function focusQt() {
+      const root = document.querySelector('#qt-shadow-container')?.shadowRoot;
+      const helper = root?.querySelector('.qt-window-focus-helper');
+      if (helper && root.activeElement !== helper)
+        helper.focus({ preventScroll: true });
+    }
+    // capture phase: Qt stops the pointer events from bubbling
+    for (const type of ['pointerdown', 'pointerup'])
+      screen.addEventListener(type, () => setTimeout(focusQt, 30), true);
+    window.addEventListener('focus', focusQt);
+    document.addEventListener('keydown', (e) => {
+      // a key while focus is lost: refocus so the next one lands
+      if (document.activeElement === document.body) focusQt();
+    });
+
     async function start() {
       try {
         await qtLoad({
+          arguments: appArguments(),
           qt: {
             containerElements: [screen],
             entryFunction: window.sprout_entry,
@@ -80,6 +111,7 @@
               clearInterval(tick);
               progress.style.width = '100%';
               setTimeout(() => splash.classList.add('hidden'), 250);
+              setTimeout(focusQt, 300);
             },
             onExit: (exit) => {
               clearInterval(tick);

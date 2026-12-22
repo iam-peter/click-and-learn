@@ -12,7 +12,9 @@ theme layer, so a new art style doesn't touch any activity.
 
 ## Play
 
-- **In the browser:** https://iam-peter.github.io/sprout/
+- **In the browser:** https://iam-peter.github.io/sprout/ (add
+  `?activity=maze&level=2` to open one game directly; the ids are in the
+  table below)
 - **Download:** Linux, Windows and macOS packages are attached to each
   [release](https://github.com/iam-peter/sprout/releases/latest). Linux:
   unpack and run `sprout/bin/sprout`. Windows: unzip and run
