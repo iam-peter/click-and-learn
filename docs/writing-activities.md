@@ -108,6 +108,15 @@ progress and runs the celebration. An activity never needs to know about it.
   a `face` component to show pictures instead of text on the tiles),
   `ShapeItem`, `Dots`, `Mascot`, `Icon`, `Pips`, `Toggle`, `Confetti`
 - `Speech`, `Prefs`, `Progress`, `ActivityRegistry`
+- `Features`: `sound`, `speech` and `web` say what this build can do. Sfx
+  and `say()` are safe to call regardless (they stay silent), but an
+  activity built around listening should offer a fallback when
+  `Features.speech` is false, as Word Builder's listen mode does
+- `Theme.script` is the Schreibschrift font (Playwrite DE SAS);
+  `Theme.fontNamed("script"|"print")` and `Theme.fontScale(name)` let level
+  data pick a font. `ChoiceGrid.fontName` and `ChunkyButton.fontFamily`
+  take them. A level or manifest `"language": "de_DE"` sets the voice
+  for `say()`
 
 ## Themes
 

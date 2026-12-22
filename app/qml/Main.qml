@@ -17,7 +17,8 @@ Window {
     visible: true
     title: current ? current.title + " · Sprout" : "Sprout"
     color: Theme.bg
-    visibility: Prefs.fullscreen ? Window.FullScreen : Window.Windowed
+    // In a browser the window is the page: always fill it, no title bar.
+    visibility: Features.web ? Window.FullScreen : (Prefs.fullscreen ? Window.FullScreen : Window.Windowed)
 
     Binding {
         target: Theme

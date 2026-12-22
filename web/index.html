@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=0">
+  <title>Sprout: learning games for kids</title>
+  <meta name="description" content="Sprout is a free collection of learning games for young children: mouse, keyboard, letters, Schreibschrift, numbers, memory and more. Runs in the browser or on Linux, Windows and macOS.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #FFF4E3; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #2A2B47; }
+    #screen { position: fixed; inset: 0; }
+    #screen canvas { outline: none; }
+
+    #splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px;
+      transition: opacity .35s ease;
+    }
+    #splash.hidden { opacity: 0; pointer-events: none; }
+    .sprout { width: 132px; height: 132px; animation: bob 1.6s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(-3deg); } }
+    h1 { margin: 0; font-size: 44px; letter-spacing: .5px; }
+    p { margin: 0; font-size: 18px; color: #6B6C88; max-width: 34em; line-height: 1.5; }
+    .bar { width: min(360px, 80vw); height: 14px; border-radius: 7px; background: #F1E0C6; overflow: hidden; }
+    .bar > div { height: 100%; width: 8%; border-radius: 7px; background: #3FA34D; transition: width .3s; }
+    #status { font-size: 15px; min-height: 1.4em; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+    .downloads a {
+      text-decoration: none; color: #2A2B47; background: #fff; border-radius: 14px;
+      padding: 10px 16px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 0 #E8D5B8;
+    }
+    .downloads a:hover { transform: translateY(-1px); }
+    .small { font-size: 13px; color: #8A8BA3; }
+    .small a { color: inherit; }
+    .error { color: #C4372C; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <svg class="sprout" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 36 C42 20 30 16 22 20 C26 32 38 38 50 36Z" fill="#3FA34D"/>
+      <path d="M52 34 C58 18 72 14 80 18 C76 30 64 36 52 34Z" fill="#5BC06A"/>
+      <circle cx="50" cy="62" r="30" fill="#FFB830"/>
+      <circle cx="40" cy="58" r="4" fill="#2A2B47"/><circle cx="60" cy="58" r="4" fill="#2A2B47"/>
+      <path d="M41 70 Q50 78 59 70" fill="none" stroke="#2A2B47" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="33" cy="68" r="4.5" fill="#FF8A7A" opacity=".6"/><circle cx="67" cy="68" r="4.5" fill="#FF8A7A" opacity=".6"/>
+    </svg>
+    <h1>Sprout</h1>
+    <p>Learning games for little hands: mouse and keyboard practice, letters and Schreibschrift, counting, memory and more.</p>
+    <div class="bar"><div id="progress"></div></div>
+    <div id="status">Loading the games…</div>
+    <div class="downloads" id="downloads">
+      <a href="https://github.com/iam-peter/sprout/releases/latest" rel="noopener">⬇ Linux</a>
+      <a href="https://github.com/iam-peter/sprout/releases/latest" rel="noopener">⬇ Windows</a>
+      <a href="https://github.com/iam-peter/sprout/releases/latest" rel="noopener">⬇ macOS</a>
+    </div>
+    <div class="small">Free to play · <a href="https://github.com/iam-peter/sprout" rel="noopener">source on GitHub</a> · no ads, no tracking</div>
+  </div>
+  <div id="screen"></div>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const status = document.getElementById('status');
+    const progress = document.getElementById('progress');
+    const screen = document.getElementById('screen');
+
+    // qtloader has no progress callback; ease the bar along while the
+    // ~20 MB module downloads and compiles, then jump to full on load.
+    let fake = 8;
+    const tick = setInterval(() => { fake += (92 - fake) * 0.06; progress.style.width = fake + '%'; }, 200);
+
+    async function start() {
+      try {
+        await qtLoad({
+          qt: {
+            containerElements: [screen],
+            entryFunction: window.sprout_entry,
+            onLoaded: () => {
+              clearInterval(tick);
+              progress.style.width = '100%';
+              setTimeout(() => splash.classList.add('hidden'), 250);
+            },
+            onExit: (exit) => {
+              clearInterval(tick);
+              splash.classList.remove('hidden');
+              status.className = 'error';
+              status.textContent = 'Sprout stopped' + (exit.text ? ': ' + exit.text : '.') +
+                ' Reload the page to play again.';
+            },
+          },
+        });
+      } catch (e) {
+        clearInterval(tick);
+        status.className = 'error';
+        status.textContent = 'This browser could not start Sprout (' + e + '). Try a current Firefox, Chrome or Safari, or download the app.';
+        console.error(e);
+      }
+    }
+  </script>
+  <script src="sprout.js"></script>
+  <script src="qtloader.js" onload="start()"></script>
+</body>
+</html>

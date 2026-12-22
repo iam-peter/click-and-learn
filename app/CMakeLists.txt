@@ -12,6 +12,7 @@ qt_add_qml_module(sprout
         qml/HelpPanel.qml
         qml/SettingsPanel.qml
         qml/Panel.qml
+        qml/ImportHints.qml
 )
 
 # Built-in activities: every file under activities/ lands at :/activities/...
@@ -27,4 +28,19 @@ target_link_libraries(sprout PRIVATE SproutFramework SproutFrameworkplugin Qt6::
 set_target_properties(sprout PROPERTIES
     WIN32_EXECUTABLE TRUE
     MACOSX_BUNDLE TRUE
+    MACOSX_BUNDLE_BUNDLE_NAME Sprout
+    MACOSX_BUNDLE_GUI_IDENTIFIER org.sprout.app
 )
+
+# `cmake --install` produces a self-contained folder (or Sprout.app) with
+# Qt's libraries, plugins and QML modules next to the program.
+if(NOT EMSCRIPTEN)
+    install(TARGETS sprout
+        BUNDLE DESTINATION .
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+    qt_generate_deploy_qml_app_script(
+        TARGET sprout
+        OUTPUT_SCRIPT deploy_script
+        NO_TRANSLATIONS)
+    install(SCRIPT ${deploy_script})
+endif()

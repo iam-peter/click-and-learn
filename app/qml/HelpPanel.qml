@@ -57,7 +57,7 @@ Panel {
             ChunkyButton {
                 width: Theme.px(64); height: width
                 icon: "speaker"
-                visible: Prefs.voice
+                visible: Prefs.voice && Features.speech
                 onClicked: Speech.say(help.info.instructions || help.info.description || "")
             }
             ChunkyButton {

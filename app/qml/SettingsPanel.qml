@@ -18,6 +18,7 @@ Panel {
 
         Toggle {
             width: parent.width
+            visible: Features.sound
             icon: "speaker"
             text: "Sounds"
             checked: Prefs.sound
@@ -25,6 +26,7 @@ Panel {
         }
         Toggle {
             width: parent.width
+            visible: Features.speech
             icon: "help"
             text: "Voice"
             checked: Prefs.voice
@@ -39,6 +41,7 @@ Panel {
         }
         Toggle {
             width: parent.width
+            visible: !Features.web
             icon: "expand"
             text: "Full screen"
             checked: Prefs.fullscreen

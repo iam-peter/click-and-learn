@@ -10,10 +10,24 @@ theme layer, so a new art style doesn't touch any activity.
 
 ![](docs/home.png)
 
+## Play
+
+- **In the browser:** https://iam-peter.github.io/sprout/
+- **Download:** Linux, Windows and macOS packages are attached to each
+  [release](https://github.com/iam-peter/sprout/releases/latest). Linux:
+  unpack and run `sprout/bin/sprout`. Windows: unzip and run
+  `sprout\bin\sprout.exe`. macOS: open the `.dmg` and drag Sprout to
+  Applications; the app isn't signed, so the first start needs right-click
+  → Open.
+
+The web build has no sound effects or voice yet when the Qt kit lacks
+Multimedia/TextToSpeech for WebAssembly; everything else is the same.
+
 ## Build
 
-Needs Qt 6.8 or newer with Quick, QuickShapes, Multimedia and Svg.
-TextToSpeech is optional (spoken prompts).
+Needs Qt 6.8 or newer with Quick, QuickShapes and Svg. Multimedia (sound
+effects) and TextToSpeech (spoken prompts) are optional; without them the
+app runs silently and hides the matching settings (`Features` singleton).
 
 ```bash
 cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH=$HOME/Qt/6.11.1/gcc_64
@@ -30,6 +44,23 @@ Useful flags:
 | `--theme meadow\|dusk` | theme for this run |
 | `--size 1024x768` | window size |
 | `--screenshot f.png [--delay ms] [--eval js]` | scripted screenshot, then quit |
+
+`cmake --install build --prefix dist` makes a self-contained folder with
+Qt's libraries next to the program.
+
+For the web, build with the WebAssembly kit and matching emscripten
+(4.0.7 for Qt 6.11), then serve `build-wasm/app` with `web/index.html`:
+
+```bash
+source ~/emsdk/emsdk_env.sh
+~/Qt/6.11.1/wasm_singlethread/bin/qt-cmake -S . -B build-wasm -G Ninja \
+    -DQT_HOST_PATH=$HOME/Qt/6.11.1/gcc_64
+cmake --build build-wasm
+```
+
+CI (`.github/workflows/build.yml`) builds all platforms on every push,
+publishes the web build to GitHub Pages from `main`, and attaches the
+desktop packages to a release when a `v*` tag is pushed.
 
 While working on activities, run with `--activities activities` so QML edits
 are picked up on restart without recompiling.

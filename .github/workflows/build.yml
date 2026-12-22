@@ -1,0 +1,177 @@
+name: Build
+
+# Every push builds all platforms. Pushes to main also publish the
+# WebAssembly build to GitHub Pages; a v* tag also makes a release with
+# the desktop packages attached.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+env:
+  QT_VERSION: 6.11.1
+  EMSDK_VERSION: 4.0.7   # must match the Qt version's recommended emscripten
+  QT_MODULES: qtmultimedia qtspeech
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-24.04
+            aqt: linux desktop linux_gcc_64
+            qtdir: gcc_64
+            package: sprout-linux-x86_64.tar.gz
+          - name: Windows
+            os: windows-2022
+            aqt: windows desktop win64_msvc2022_64
+            qtdir: msvc2022_64
+            package: sprout-windows-x64.zip
+          - name: macOS
+            os: macos-14
+            aqt: mac desktop clang_64
+            qtdir: macos
+            package: sprout-macos.dmg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Qt
+        shell: bash
+        run: |
+          pip install aqtinstall
+          read host target arch <<< "${{ matrix.aqt }}"
+          aqt install-qt "$host" "$target" "$QT_VERSION" "$arch" -m $QT_MODULES -O "$RUNNER_TEMP/Qt"
+          echo "QT_ROOT=$RUNNER_TEMP/Qt/$QT_VERSION/${{ matrix.qtdir }}" >> "$GITHUB_ENV"
+
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libgl1-mesa-dev libxkbcommon-dev libxkbcommon-x11-0 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libvulkan-dev libspeechd2
+
+      - name: MSVC environment
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Ninja
+        if: runner.os != 'Linux'
+        uses: seanmiddleditch/gha-setup-ninja@v5
+
+      - name: Configure
+        shell: bash
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$QT_ROOT"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Install and deploy Qt
+        run: cmake --install build --prefix dist/sprout
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p out
+          cp README.md dist/sprout/ 2>/dev/null || true
+          case "${{ runner.os }}" in
+            Linux)   tar -C dist -czf "out/${{ matrix.package }}" sprout ;;
+            Windows) (cd dist && 7z a -tzip "../out/${{ matrix.package }}" sprout > /dev/null) ;;
+            macOS)   hdiutil create -volname Sprout -srcfolder dist/sprout/sprout.app -ov -format UDZO "out/${{ matrix.package }}" ;;
+          esac
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.package }}
+          path: out/${{ matrix.package }}
+          if-no-files-found: error
+
+  web:
+    name: WebAssembly
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Qt (WebAssembly + host tools)
+        run: |
+          pip install aqtinstall
+          aqt install-qt all_os wasm "$QT_VERSION" wasm_singlethread -m qtmultimedia --autodesktop -O "$RUNNER_TEMP/Qt" \
+            || aqt install-qt all_os wasm "$QT_VERSION" wasm_singlethread --autodesktop -O "$RUNNER_TEMP/Qt"
+          echo "QT_WASM=$RUNNER_TEMP/Qt/$QT_VERSION/wasm_singlethread" >> "$GITHUB_ENV"
+          echo "QT_HOST=$RUNNER_TEMP/Qt/$QT_VERSION/gcc_64" >> "$GITHUB_ENV"
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: ${{ env.EMSDK_VERSION }}
+
+      - name: Build
+        run: |
+          sudo apt-get install -y ninja-build
+          "$QT_WASM/bin/qt-cmake" -S . -B build-wasm -G Ninja -DCMAKE_BUILD_TYPE=Release -DQT_HOST_PATH="$QT_HOST"
+          cmake --build build-wasm
+
+      - name: Assemble site
+        run: |
+          mkdir -p site
+          cp build-wasm/app/sprout.js build-wasm/app/sprout.wasm build-wasm/app/qtloader.js site/
+          cp web/index.html web/favicon.svg site/
+          cp docs/home.png site/ 2>/dev/null || true
+          ls -la site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  pages:
+    name: Publish to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: web
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: desktop
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la packages
+          gh release create "${{ github.ref_name }}" packages/* \
+            --repo "${{ github.repository }}" --title "Sprout ${{ github.ref_name }}" --generate-notes

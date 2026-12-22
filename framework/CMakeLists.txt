@@ -3,6 +3,17 @@
 
 qt_add_library(SproutFramework STATIC)
 
+# Sound needs Qt Multimedia, which not every kit has (WebAssembly often
+# doesn't). Without it the sound files and players are left out and
+# Features.sound is false.
+set(SPROUT_SOUND_FILES "")
+if(TARGET Qt6::Multimedia)
+    set(SPROUT_SOUND_QML qml/SoundBank.qml)
+    foreach(name pop good bad click levelup snap flip plop note0 note1 note2 note3 note4 note5)
+        list(APPEND SPROUT_SOUND_FILES sounds/${name}.wav)
+    endforeach()
+endif()
+
 set_source_files_properties(
     qml/Theme.qml
     qml/Content.qml
@@ -19,6 +30,7 @@ qt_add_qml_module(SproutFramework
         src/progressstore.h src/progressstore.cpp
         src/prefs.h src/prefs.cpp
         src/speech.h src/speech.cpp
+        src/buildfeatures.h
     QML_FILES
         qml/Theme.qml
         qml/Content.qml
@@ -36,21 +48,9 @@ qt_add_qml_module(SproutFramework
         qml/Confetti.qml
         qml/Pips.qml
         qml/Toggle.qml
+        ${SPROUT_SOUND_QML}
     RESOURCES
-        sounds/pop.wav
-        sounds/good.wav
-        sounds/bad.wav
-        sounds/click.wav
-        sounds/levelup.wav
-        sounds/snap.wav
-        sounds/flip.wav
-        sounds/plop.wav
-        sounds/note0.wav
-        sounds/note1.wav
-        sounds/note2.wav
-        sounds/note3.wav
-        sounds/note4.wav
-        sounds/note5.wav
+        ${SPROUT_SOUND_FILES}
         fonts/Andika-Regular.ttf
         fonts/Andika-Bold.ttf
         fonts/PlaywriteDESAS.ttf
@@ -58,9 +58,14 @@ qt_add_qml_module(SproutFramework
 
 target_include_directories(SproutFramework PUBLIC src)
 target_link_libraries(SproutFramework PUBLIC
-    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickShapes Qt6::Multimedia)
+    Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickShapes)
+
+if(TARGET Qt6::Multimedia)
+    target_link_libraries(SproutFramework PUBLIC Qt6::Multimedia)
+    target_compile_definitions(SproutFramework PUBLIC SPROUT_HAVE_SOUND)
+endif()
 
 if(TARGET Qt6::TextToSpeech)
     target_link_libraries(SproutFramework PRIVATE Qt6::TextToSpeech)
-    target_compile_definitions(SproutFramework PRIVATE SPROUT_HAVE_TTS)
+    target_compile_definitions(SproutFramework PUBLIC SPROUT_HAVE_TTS)
 endif()

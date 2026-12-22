@@ -65,7 +65,7 @@ ActivityBase {
 
     ChunkyButton {
         id: speaker
-        visible: Prefs.voice
+        visible: Prefs.voice && Features.speech
         anchors.horizontalCenter: parent.horizontalCenter
         y: act.height * 0.02
         width: act.unit * (act.model !== "" ? 1.4 : 1.8)
