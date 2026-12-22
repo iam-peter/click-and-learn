@@ -1,10 +1,13 @@
 #include "activityregistry.h"
+#include "buildfeatures.h"
 
 #include <QCommandLineParser>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlExpression>
 #include <QQuickWindow>
+#include <QSettings>
+#include <QTemporaryDir>
 #include <QTimer>
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -12,6 +15,16 @@ Q_IMPORT_QML_PLUGIN(SproutPlugin)
 
 int main(int argc, char *argv[])
 {
+    // A scripted run (--screenshot) is for tests and docs: render it off
+    // screen unless a platform was asked for explicitly, so it neither
+    // pops up on the desktop nor takes the pointer.
+    bool scripted = false;
+    for (int i = 1; i < argc; ++i)
+        if (qstrcmp(argv[i], "--screenshot") == 0 || qstrncmp(argv[i], "--screenshot=", 13) == 0)
+            scripted = true;
+    if (scripted && !qEnvironmentVariableIsSet("QT_QPA_PLATFORM"))
+        qputenv("QT_QPA_PLATFORM", "offscreen");
+
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("Sprout"));
     app.setOrganizationName(QStringLiteral("Sprout"));
@@ -31,6 +44,15 @@ int main(int argc, char *argv[])
     const QCommandLineOption evalOpt(QStringLiteral("eval"), QStringLiteral("QML/JS to evaluate on the window halfway to the screenshot."), QStringLiteral("js"));
     parser.addOptions({activityOpt, levelOpt, themeOpt, pathOpt, sizeOpt, shotOpt, delayOpt, evalOpt});
     parser.process(app);
+
+    // ...and silent, with throwaway settings, so it can't change the
+    // player's progress or preferences.
+    QTemporaryDir scratchSettings;
+    if (scripted) {
+        Features::setMuted(true);
+        QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, scratchSettings.path());
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, scratchSettings.path());
+    }
 
     for (const QString &path : parser.values(pathOpt))
         ActivityRegistry::addSearchPath(path);

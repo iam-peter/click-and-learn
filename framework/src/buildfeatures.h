@@ -16,10 +16,13 @@ class Features : public QObject
 public:
     explicit Features(QObject *parent = nullptr) : QObject(parent) {}
 
+    // Scripted runs (screenshots, tests) stay silent.
+    static void setMuted(bool muted) { s_muted = muted; }
+
     bool sound() const
     {
 #ifdef SPROUT_HAVE_SOUND
-        return true;
+        return !s_muted;
 #else
         return false;
 #endif
@@ -32,4 +35,7 @@ public:
         return false;
 #endif
     }
+
+private:
+    static inline bool s_muted = false;
 };

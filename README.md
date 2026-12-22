@@ -45,7 +45,7 @@ Useful flags:
 | `--activities <dir>` | load activities from a folder (overrides built-ins with the same id) |
 | `--theme meadow\|dusk` | theme for this run |
 | `--size 1024x768` | window size |
-| `--screenshot f.png [--delay ms] [--eval js]` | scripted screenshot, then quit |
+| `--screenshot f.png [--delay ms] [--eval js]` | scripted screenshot, then quit; runs off screen (unless `QT_QPA_PLATFORM` is set), silent, with throwaway settings |
 
 `cmake --install build --prefix dist` makes a self-contained folder with
 Qt's libraries next to the program.
