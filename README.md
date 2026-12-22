@@ -69,5 +69,7 @@ The default theme "Meadow" is a warm paper-cut style: flat shapes with a
 darker lip underneath, a soft hill backdrop, and Pip the seed as a mascot.
 "Dusk" is the night version. Everything is vector (QtQuick Shapes and SVG),
 so it scales from small windows to tablets.
-The font is Ubuntu for now. A rounded font made for early readers, such as
-Andika or Nunito, would suit kids better: bundle it and set `Theme.font`.
+The typeface is [Andika](https://software.sil.org/andika/) by SIL, made for
+children learning to read: the a and g are drawn the way kids write them,
+and I, l and 1 are easy to tell apart. It is bundled in `framework/fonts`
+under the SIL Open Font License (`framework/fonts/OFL.txt`).

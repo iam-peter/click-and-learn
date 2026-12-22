@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <rect x="10" y="22" width="44" height="50" rx="10" fill="#000000" fill-opacity="0.18" transform="rotate(-8 32 47)"/>
   <rect x="10" y="18" width="44" height="50" rx="10" fill="#FFFFFF" transform="rotate(-8 32 43)"/>
-  <text x="32" y="58" text-anchor="middle" font-family="Ubuntu, sans-serif" font-weight="bold" font-size="38" fill="#FF6B5B" transform="rotate(-8 32 43)">A</text>
+  <text x="32" y="58" text-anchor="middle" font-family="Andika, Ubuntu, sans-serif" font-weight="bold" font-size="38" fill="#FF6B5B" transform="rotate(-8 32 43)">A</text>
   <rect x="48" y="36" width="40" height="46" rx="10" fill="#000000" fill-opacity="0.18" transform="rotate(8 68 59)"/>
   <rect x="48" y="32" width="40" height="46" rx="10" fill="#FFE08A" transform="rotate(8 68 55)"/>
-  <text x="68" y="68" text-anchor="middle" font-family="Ubuntu, sans-serif" font-weight="bold" font-size="34" fill="#2A2B47" transform="rotate(8 68 55)">a</text>
+  <text x="68" y="68" text-anchor="middle" font-family="Andika, Ubuntu, sans-serif" font-weight="bold" font-size="34" fill="#2A2B47" transform="rotate(8 68 55)">a</text>
 </svg>

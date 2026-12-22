@@ -44,6 +44,8 @@ qt_add_qml_module(SproutFramework
         sounds/snap.wav
         sounds/flip.wav
         sounds/plop.wav
+        fonts/Andika-Regular.ttf
+        fonts/Andika-Bold.ttf
 )
 
 target_include_directories(SproutFramework PUBLIC src)

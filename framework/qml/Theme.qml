@@ -41,8 +41,11 @@ QtObject {
     readonly property color leaf: p.leaf
     readonly property var accents: p.accents
 
-    // Typeface. Swap for a bundled kid-friendly font (Andika, Nunito, ...).
-    readonly property string font: "Ubuntu"
+    // Typeface: Andika (SIL, OFL), designed for children learning to read:
+    // single-storey a and g, clearly distinct I, l and 1. Bundled in fonts/.
+    readonly property FontLoader _regular: FontLoader { source: "../fonts/Andika-Regular.ttf" }
+    readonly property FontLoader _bold: FontLoader { source: "../fonts/Andika-Bold.ttf" }
+    readonly property string font: _regular.status === FontLoader.Ready ? _regular.name : "Ubuntu"
 
     // Window-relative scale, written by the app window; 1.0 at 1280x800.
     property real scale: 1.0
