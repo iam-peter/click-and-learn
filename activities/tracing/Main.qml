@@ -15,7 +15,8 @@ ActivityBase {
 
     readonly property string fontName: param("font", "print")
     property string text: "a"
-    property bool done: false
+    property bool done: false         // letter lit up, celebration pending
+    property bool complete: false     // covered enough; waits for the pen to lift
     property real covered: 0          // 0..1
 
     property int targetCount: 0
@@ -28,6 +29,8 @@ ActivityBase {
         else
             text = Rng.pick(Content.chars(param("chars", "A-Z")).filter(c => c !== text))
         done = false
+        complete = false
+        celebrate.stop()
         covered = 0
         ink.clear()
         guide.requestPaint()
@@ -36,6 +39,7 @@ ActivityBase {
     function clearInk() {
         Grid.clear()
         covered = 0
+        complete = false
         ink.clear()
     }
 
@@ -49,12 +53,26 @@ ActivityBase {
             clearInk()
             return
         }
-        if (covered >= param("coverage", 0.85)) {
-            done = true
-            guide.requestPaint()
-            Sfx.play("levelup")
-            roundWon(board)
-        }
+        // Full meter doesn't end the round mid-stroke: the child finishes
+        // the line, and penUp() takes it from there.
+        if (covered >= param("coverage", 0.85))
+            complete = true
+    }
+
+    // Pen lifted: light the letter up, then celebrate a moment later.
+    function penUp() {
+        if (!complete || done || locked)
+            return
+        done = true
+        guide.requestPaint()
+        Sfx.play("levelup")
+        celebrate.restart()
+    }
+
+    Timer {
+        id: celebrate
+        interval: 1000
+        onTriggered: act.roundWon(board)
     }
 
     // For scripted tests: trace every letter cell, or scribble rows.
@@ -65,11 +83,13 @@ ActivityBase {
             ink.segment(pts[i][0], pts[i][1], pts[i][0], pts[i][1])
             stroke(pts[i][0], pts[i][1], pts[i][0], pts[i][1])
         }
+        penUp()
     }
     function scribble() {
         const sz = Grid.size()
         for (let y = 0; y < sz[1] && !done; y += sz[1] / 12)
             stroke(0, y, sz[0], y)
+        penUp()
     }
 
     Item {
@@ -262,6 +282,8 @@ ActivityBase {
                 lx = mouse.x
                 ly = mouse.y
             }
+            onReleased: act.penUp()
+            onCanceled: act.penUp()
         }
     }
 
