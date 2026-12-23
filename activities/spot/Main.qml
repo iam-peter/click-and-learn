@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 import "Scene.js" as Scene
 
 // Spot the Difference: two garden pictures, the second differs in a few

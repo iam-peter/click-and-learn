@@ -41,7 +41,7 @@ void ActivityRegistry::reload()
     m_items.clear();
 
     QStringList dirs{QStringLiteral(":/activities")};
-    const QString env = qEnvironmentVariable("SPROUT_ACTIVITY_PATH");
+    const QString env = qEnvironmentVariable("CLICKLEARN_ACTIVITY_PATH");
     dirs << env.split(QDir::listSeparator(), Qt::SkipEmptyParts);
     dirs << extraPaths();
     dirs << QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
@@ -80,7 +80,7 @@ void ActivityRegistry::scanDir(const QString &root, QHash<QString, int> &index)
         QJsonParseError error;
         const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &error);
         if (error.error != QJsonParseError::NoError || !doc.isObject()) {
-            qWarning("Sprout: skipping %s: %s", qPrintable(file.fileName()),
+            qWarning("Click & Learn: skipping %s: %s", qPrintable(file.fileName()),
                      qPrintable(error.errorString()));
             continue;
         }

@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // A row (or grid) of big answer tiles.
 //

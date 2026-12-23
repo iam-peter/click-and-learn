@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Comparing: tap the side with more/fewer, or choose <, = or >.
 //   show "things"  - scattered shapes      show "numbers" - numerals

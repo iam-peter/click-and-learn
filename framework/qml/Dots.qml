@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // `count` dots laid out like dice faces (up to 6) or in rows of five,
 // for visual counting. Set `crossed` to strike out the last n dots.

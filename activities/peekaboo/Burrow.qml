@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // One burrow: a mound of earth with a hole, and a critter that can rise
 // out of it. The activity drives `show` (0 hidden .. 1 fully out), `kind`

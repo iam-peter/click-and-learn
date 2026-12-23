@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Time: read an analogue clock. Minutes come from `minutes` (a list) or
 // every `step` minutes; distractors are times a child would mix up

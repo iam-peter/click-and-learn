@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Line icons drawn on a 24x24 grid with round caps.
 Item {

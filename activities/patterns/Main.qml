@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Logic: complete a repeating pattern.
 // `patterns` lists repeating units ("AB", "AAB", "ABC"...), one is picked per

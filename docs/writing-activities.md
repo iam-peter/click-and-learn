@@ -10,8 +10,8 @@ activities/colors/
 ```
 
 Every folder under `activities/` is compiled in. A folder passed with
-`--activities <dir>`, `$SPROUT_ACTIVITY_PATH` or put into
-`~/.local/share/Sprout/Sprout/activities` is found at run time, no rebuild
+`--activities <dir>`, `$CLICKLEARN_ACTIVITY_PATH` or put into
+`~/.local/share/ClickLearn/ClickLearn/activities` is found at run time, no rebuild
 needed.
 
 ## Manifest
@@ -46,7 +46,7 @@ shapes, letters and sums.
 
 ```qml
 import QtQuick
-import Sprout
+import ClickLearn
 
 ActivityBase {
     id: act
@@ -93,7 +93,7 @@ ActivityBase {
 The host draws the top bar, shows the rounds, switches levels, stores
 progress and runs the celebration. An activity never needs to know about it.
 
-### Building blocks in `Sprout`
+### Building blocks in `ClickLearn`
 
 - `Theme`: palette (`accent(i)`, `ink`, `surface`, ...), `font`, `lip(c)`,
   `on(c)` for readable text, `alpha(c, a)`

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Sparkle, a paper-cut unicorn seen from the side, facing right.
 // The item is 3.6 x 3.2 units; the hooves touch its bottom edge.

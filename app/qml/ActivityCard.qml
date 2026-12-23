@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 ChunkyButton {
     id: card

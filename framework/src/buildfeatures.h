@@ -21,7 +21,7 @@ public:
 
     bool sound() const
     {
-#ifdef SPROUT_HAVE_SOUND
+#ifdef CLICKLEARN_HAVE_SOUND
         return !s_muted;
 #else
         return false;

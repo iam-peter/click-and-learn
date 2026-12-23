@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Colours: match a colour, read its name, or predict a paint mix.
 //   mode "match" - the easel shows a colour, find it

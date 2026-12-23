@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Spelling: build a word from shuffled letter tiles, by tapping or typing.
 //   mode "copy"   - the word is shown faintly in the slots

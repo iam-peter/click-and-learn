@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 FocusScope {
     id: home
@@ -36,7 +36,7 @@ FocusScope {
             anchors.leftMargin: Theme.px(20)
             anchors.verticalCenter: parent.verticalCenter
             Text {
-                text: "Sprout"
+                text: "Click & Learn"
                 color: Theme.ink
                 font.family: Theme.font
                 font.pixelSize: Theme.px(56)

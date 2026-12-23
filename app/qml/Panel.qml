@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Modal sheet: dims the screen and pops a rounded card in the middle.
 Item {

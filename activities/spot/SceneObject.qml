@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // One garden thing in the paper-cut style: flat shapes with a darker lip
 // underneath. `o` is a scene object (see Scene.js), `k` pixels per scene

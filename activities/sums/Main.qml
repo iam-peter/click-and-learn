@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Arithmetic: a op b = ?, with optional dot pictures under the numbers.
 // `ops` is any mix of "+", "-", "x"; `max` caps the result (or product).

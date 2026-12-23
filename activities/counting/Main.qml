@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Numbers: count scattered shapes, then pick the matching numeral.
 // Tapping a shape marks it counted and says the running number aloud.

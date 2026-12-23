@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Keyboard: catch falling letters by pressing their keys.
 ActivityBase {

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Number order: tap dots in sequence; the joined dots draw a picture.
 // Pictures are polygons in a unit square; extra dots are added along the

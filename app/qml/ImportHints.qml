@@ -6,6 +6,6 @@ import QtQuick
 import QtQuick.Shapes
 import QtQuick.Window
 import QtQml.Models
-import Sprout
+import ClickLearn
 
 QtObject {}

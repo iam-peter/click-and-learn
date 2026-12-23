@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Pip, the seed. A friendly face for menus, help and celebrations.
 Item {

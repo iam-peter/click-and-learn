@@ -1,7 +1,7 @@
 import QtQuick
 import QtQml.Models
 import QtMultimedia
-import Sprout
+import ClickLearn
 
 // The actual players behind Sfx. Each sound gets a small pool so quick
 // repeats overlap instead of cutting each other off.

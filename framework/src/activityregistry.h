@@ -13,7 +13,7 @@
 // activity of the same id, so a checkout on disk can shadow a built-in one:
 //
 //   1. :/activities                 (compiled into the app)
-//   2. $SPROUT_ACTIVITY_PATH        (colon separated)
+//   2. $CLICKLEARN_ACTIVITY_PATH        (colon separated)
 //   3. paths given with addSearchPath() / --activities
 //   4. <AppDataLocation>/activities (user installed)
 class ActivityRegistry : public QAbstractListModel

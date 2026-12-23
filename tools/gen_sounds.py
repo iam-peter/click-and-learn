@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthesize Sprout's UI sounds into framework/sounds/.
+"""Synthesize Click & Learn's UI sounds into framework/sounds/.
 
 Everything is generated from sine/triangle oscillators and envelopes, so the
 sounds can be tweaked here and regenerated without any audio assets:

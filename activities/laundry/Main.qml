@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Sort the Laundry: drag (or tap, then tap) each piece of clothing into the
 // basket whose picture fits. Baskets sort by colour, by kind, or by both;

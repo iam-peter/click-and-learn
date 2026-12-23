@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // A paper-cut animal on a 100x120 grid: bunny, squirrel, bird or hedgehog.
 // mood: "hungry" (mouth open), "happy" (smile), "sad" (little frown).

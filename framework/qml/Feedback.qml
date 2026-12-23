@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Star bursts for success. Lives on top of an ActivityBase.
 Item {

@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // One of the two pictures: a framed garden of scene objects, with rings
 // around the differences found so far. Scene units are 4 x 3; `k` is

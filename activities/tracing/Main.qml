@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 import "TraceGrid.js" as Grid
 
 // Writing practice: trace over a big letter or word.

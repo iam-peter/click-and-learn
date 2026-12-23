@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // One treat, drawn on a 100x100 grid: carrot, acorn, berry or apple.
 Item {

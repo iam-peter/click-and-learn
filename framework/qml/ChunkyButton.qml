@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // A tactile, rounded button with a darker lip underneath.
 // Shows `text`, an `icon`, or any children you give it.

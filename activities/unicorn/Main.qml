@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Reaction and timing: Sparkle the unicorn gallops through the meadow to
 // the rainbow on her own; the child makes her jump (Space, Up, or a tap

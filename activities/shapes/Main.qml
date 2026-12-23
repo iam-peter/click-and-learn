@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Drag and drop: move each shape onto its matching silhouette.
 ActivityBase {

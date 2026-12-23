@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Letters: match a shown letter among a few choices.
 //   mode "same"    - find the identical letter

@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 Item {
     id: bubble

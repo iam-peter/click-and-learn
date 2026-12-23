@@ -1,16 +1,16 @@
-# The Sprout framework: everything an activity needs, nothing app specific.
-# Exposed to QML as `import Sprout`.
+# The Click & Learn framework: everything an activity needs, nothing app specific.
+# Exposed to QML as `import ClickLearn`.
 
-qt_add_library(SproutFramework STATIC)
+qt_add_library(ClickLearnFramework STATIC)
 
 # Sound needs Qt Multimedia, which not every kit has (WebAssembly often
 # doesn't). Without it the sound files and players are left out and
 # Features.sound is false.
-set(SPROUT_SOUND_FILES "")
+set(CLICKLEARN_SOUND_FILES "")
 if(TARGET Qt6::Multimedia)
-    set(SPROUT_SOUND_QML qml/SoundBank.qml)
+    set(CLICKLEARN_SOUND_QML qml/SoundBank.qml)
     foreach(name pop good bad click levelup snap flip plop note0 note1 note2 note3 note4 note5)
-        list(APPEND SPROUT_SOUND_FILES sounds/${name}.wav)
+        list(APPEND CLICKLEARN_SOUND_FILES sounds/${name}.wav)
     endforeach()
 endif()
 
@@ -21,10 +21,10 @@ set_source_files_properties(
     qml/Sfx.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(SproutFramework
-    URI Sprout
+qt_add_qml_module(ClickLearnFramework
+    URI ClickLearn
     VERSION 1.0
-    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/Sprout
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/ClickLearn
     SOURCES
         src/activityregistry.h src/activityregistry.cpp
         src/progressstore.h src/progressstore.cpp
@@ -47,19 +47,19 @@ qt_add_qml_module(SproutFramework
         qml/Confetti.qml
         qml/Pips.qml
         qml/Toggle.qml
-        ${SPROUT_SOUND_QML}
+        ${CLICKLEARN_SOUND_QML}
     RESOURCES
-        ${SPROUT_SOUND_FILES}
+        ${CLICKLEARN_SOUND_FILES}
         fonts/Andika-Regular.ttf
         fonts/Andika-Bold.ttf
         fonts/PlaywriteDESAS.ttf
 )
 
-target_include_directories(SproutFramework PUBLIC src)
-target_link_libraries(SproutFramework PUBLIC
+target_include_directories(ClickLearnFramework PUBLIC src)
+target_link_libraries(ClickLearnFramework PUBLIC
     Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick)
 
 if(TARGET Qt6::Multimedia)
-    target_link_libraries(SproutFramework PUBLIC Qt6::Multimedia)
-    target_compile_definitions(SproutFramework PUBLIC SPROUT_HAVE_SOUND)
+    target_link_libraries(ClickLearnFramework PUBLIC Qt6::Multimedia)
+    target_compile_definitions(ClickLearnFramework PUBLIC CLICKLEARN_HAVE_SOUND)
 endif()

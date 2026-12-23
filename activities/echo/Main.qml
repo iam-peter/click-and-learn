@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Memory and listening: Pip plays a sequence on musical pads, the child
 // repeats it. A slip simply replays the tune; there is no losing.

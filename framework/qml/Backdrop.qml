@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Paper-cut background: a soft sky, two rolling hills and a few floating
 // shapes. `tint` lets an activity colour the hills.

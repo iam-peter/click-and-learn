@@ -11,7 +11,7 @@
 #include <QTimer>
 #include <QtQml/qqmlextensionplugin.h>
 
-Q_IMPORT_QML_PLUGIN(SproutPlugin)
+Q_IMPORT_QML_PLUGIN(ClickLearnPlugin)
 
 int main(int argc, char *argv[])
 {
@@ -26,8 +26,9 @@ int main(int argc, char *argv[])
         qputenv("QT_QPA_PLATFORM", "offscreen");
 
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("Sprout"));
-    app.setOrganizationName(QStringLiteral("Sprout"));
+    app.setApplicationName(QStringLiteral("ClickLearn"));
+    app.setOrganizationName(QStringLiteral("ClickLearn"));
+    app.setApplicationDisplayName(QStringLiteral("Click & Learn"));
     app.setApplicationVersion(QStringLiteral("0.1.0"));
 
     QCommandLineParser parser;
@@ -71,7 +72,7 @@ int main(int argc, char *argv[])
     engine.setInitialProperties({{QStringLiteral("launch"), launch}});
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app,
                      [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-    engine.loadFromModule("SproutApp", "Main");
+    engine.loadFromModule("ClickLearnApp", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
 

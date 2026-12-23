@@ -1,6 +1,6 @@
 pragma Singleton
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Sfx.play("pop"). Names map to framework/sounds/<name>.wav.
 // The players live in SoundBank.qml, which needs Qt Multimedia; builds

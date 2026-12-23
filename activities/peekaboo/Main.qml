@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Peekaboo: garden critters peek out of their burrows; tap one before it
 // ducks back down. Every catch is a point, the level ends after "rounds".

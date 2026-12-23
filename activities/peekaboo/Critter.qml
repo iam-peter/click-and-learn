@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // A garden critter peeking out of a burrow, drawn in a 100 x 160 box
 // (scaled by `u`). Only the top shows: the burrow clips the rest.

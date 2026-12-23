@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Hosts one activity: top bar, level switching, help, celebration.
 FocusScope {

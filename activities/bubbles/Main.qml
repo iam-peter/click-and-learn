@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Mouse practice: pop rising bubbles by hovering (first level) or clicking.
 ActivityBase {

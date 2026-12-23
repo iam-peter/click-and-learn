@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Round progress: a row of pips, or a bar when there are many rounds.
 Item {

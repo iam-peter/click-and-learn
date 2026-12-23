@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Memory: classic pairs. A "set" decides what belongs together:
 //   shapes  - two identical shapes        numbers - two identical numerals

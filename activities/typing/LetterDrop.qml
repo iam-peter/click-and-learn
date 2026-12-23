@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // One falling letter in a paper-cut raindrop.
 Item {

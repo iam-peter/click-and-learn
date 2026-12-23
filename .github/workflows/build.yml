@@ -32,17 +32,17 @@ jobs:
             os: ubuntu-24.04
             aqt: linux desktop linux_gcc_64
             qtdir: gcc_64
-            package: sprout-linux-x86_64.tar.gz
+            package: clicklearn-linux-x86_64.tar.gz
           - name: Windows
             os: windows-2022
             aqt: windows desktop win64_msvc2022_64
             qtdir: msvc2022_64
-            package: sprout-windows-x64.zip
+            package: clicklearn-windows-x64.zip
           - name: macOS
             os: macos-latest
             aqt: mac desktop clang_64
             qtdir: macos
-            package: sprout-macos.dmg
+            package: clicklearn-macos.dmg
     steps:
       - uses: actions/checkout@v4
 
@@ -83,17 +83,17 @@ jobs:
 
       - name: Install and deploy Qt
         # Qt's deploy script needs an absolute prefix
-        run: cmake --install build --prefix "${{ github.workspace }}/dist/sprout"
+        run: cmake --install build --prefix "${{ github.workspace }}/dist/clicklearn"
 
       - name: Package
         shell: bash
         run: |
           mkdir -p out
-          cp README.md dist/sprout/ 2>/dev/null || true
+          cp README.md dist/clicklearn/ 2>/dev/null || true
           case "${{ runner.os }}" in
-            Linux)   tar -C dist -czf "out/${{ matrix.package }}" sprout ;;
-            Windows) (cd dist && 7z a -tzip "../out/${{ matrix.package }}" sprout > /dev/null) ;;
-            macOS)   hdiutil create -volname Sprout -srcfolder dist/sprout/sprout.app -ov -format UDZO "out/${{ matrix.package }}" ;;
+            Linux)   tar -C dist -czf "out/${{ matrix.package }}" clicklearn ;;
+            Windows) (cd dist && 7z a -tzip "../out/${{ matrix.package }}" clicklearn > /dev/null) ;;
+            macOS)   hdiutil create -volname "Click & Learn" -srcfolder dist/clicklearn/clicklearn.app -ov -format UDZO "out/${{ matrix.package }}" ;;
           esac
           ls -la out
 
@@ -141,7 +141,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p site
-          cp build-wasm/app/sprout.js build-wasm/app/sprout.wasm build-wasm/app/qtloader.js site/
+          cp build-wasm/app/clicklearn.js build-wasm/app/clicklearn.wasm build-wasm/app/qtloader.js site/
           cp web/index.html web/favicon.svg site/
           cp docs/home.png site/ 2>/dev/null || true
           ls -la site
@@ -184,4 +184,4 @@ jobs:
         run: |
           ls -la packages
           gh release create "${{ github.ref_name }}" packages/* \
-            --repo "${{ github.repository }}" --title "Sprout ${{ github.ref_name }}" --generate-notes
+            --repo "${{ github.repository }}" --title "Click & Learn ${{ github.ref_name }}" --generate-notes

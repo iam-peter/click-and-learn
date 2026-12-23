@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 import "ScratchGrid.js" as Grid
 
 // Mouse control with a purpose: rub the silver coating off a scratch card.

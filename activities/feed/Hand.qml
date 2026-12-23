@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // A cartoon hand showing `count` (0-5) raised fingers, on a 100x110 grid.
 // Fingers go up in counting order: index, middle, ring, little, thumb.

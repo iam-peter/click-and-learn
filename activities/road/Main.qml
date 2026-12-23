@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 import "PathTrack.js" as Track
 
 // Mouse control: guide Pip along a winding garden path to the star without

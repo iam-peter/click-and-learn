@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Logic and arrow keys: walk Pip through a generated maze to the flower.
 // Mazes come from a depth-first "recursive backtracker", so there is always

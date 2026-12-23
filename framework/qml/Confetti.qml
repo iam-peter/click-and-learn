@@ -1,5 +1,5 @@
 import QtQuick
-import Sprout
+import ClickLearn
 
 // Paper confetti falling over the whole item. Call rain() to start.
 Item {

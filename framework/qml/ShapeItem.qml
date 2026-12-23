@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // A flat vector shape (see Content.shapes) with optional chunky depth.
 Item {

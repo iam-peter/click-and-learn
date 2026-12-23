@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // One piece of clothing, paper-cut style: a flat silhouette with a darker
 // copy underneath and lighter details (cuffs, collar, stripes, dots).

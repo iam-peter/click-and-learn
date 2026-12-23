@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Sprout
+import ClickLearn
 
 // Counting with a goal: a hungry animal holds up a sign, the child moves
 // that many treats from the pile into its bowl and presses Feed.

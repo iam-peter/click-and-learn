@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import Sprout
+import ClickLearn
 
 Window {
     id: win
@@ -15,7 +15,7 @@ Window {
     minimumWidth: 720
     minimumHeight: 480
     visible: true
-    title: current ? current.title + " · Sprout" : "Sprout"
+    title: current ? current.title + " · Click & Learn" : "Click & Learn"
     color: Theme.bg
     // In a browser the window is the page: always fill it, no title bar.
     visibility: Features.web ? Window.FullScreen : (Prefs.fullscreen ? Window.FullScreen : Window.Windowed)

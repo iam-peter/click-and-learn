@@ -1,6 +1,6 @@
 pragma Singleton
 import QtQuick
-import Sprout
+import ClickLearn
 
 // All visual decisions live here. Activities never hard-code colours or
 // fonts; they ask the theme, so a new look is a new palette entry.
